@@ -231,8 +231,9 @@ struct ContentView: View {
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }
-        // Wraps onto a second line before the buttons do.
-        .frame(minWidth: 64, idealWidth: 64, maxWidth: .infinity, alignment: .leading)
+        // Wraps onto a second line before the buttons do — not a third: three lines are as tall as the folded bar,
+        // which keeps the counts readable.
+        .frame(minWidth: 96, idealWidth: 96, maxWidth: .infinity, alignment: .leading)
     }
 
     /// What is done with the list, whatever the names are like.
@@ -354,10 +355,13 @@ private struct ScanFailureBanner: View {
             VStack(alignment: .leading, spacing: 10) {
                 ForEach(failures) { failure in
                     VStack(alignment: .leading, spacing: 2) {
-                        // Both lines are runtime strings — the path, and the reason in words already.
-                        Text(verbatim: failure.path)
-                            .font(.callout)
-                            .textSelection(.enabled)
+                        // Both lines are runtime strings — the path, where there is one to name, and the reason in
+                        // words already.
+                        if let path = failure.path {
+                            Text(verbatim: path)
+                                .font(.callout)
+                                .textSelection(.enabled)
+                        }
                         Text(verbatim: failure.failure.text)
                             .font(.caption)
                             .foregroundStyle(.secondary)

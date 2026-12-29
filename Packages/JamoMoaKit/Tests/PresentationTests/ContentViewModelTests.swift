@@ -207,6 +207,24 @@ struct ContentViewModelTests {
         #expect(sut.viewModel.phase == .idle)
     }
 
+    /// What is dropped and gone before it is read arrives as a reference that leads nowhere — a URL with no path.
+    /// Each is told, with no path to name, and two are two.
+    @Test func whatWasGoneBeforeItWasReadIsToldWithoutAPath() async throws {
+        let sut = makeSUT(InMemoryFileSystem())
+        let gone = try #require(URL(string: "com-apple-unresolvable-file-reference-url:"))
+        #expect(gone.path.isEmpty)
+
+        sut.viewModel.load([gone, gone, URL(fileURLWithPath: "/gone.txt")])
+        await waitUntil { !sut.viewModel.isBusy }
+
+        guard case .review(let list) = sut.viewModel.phase else {
+            Issue.record("no list")
+            return
+        }
+        #expect(list.scanFailures.map(\.path) == [nil, nil, "/gone.txt"])
+        #expect(Set(list.scanFailures.map(\.id)).count == 3)
+    }
+
     /// A list that holds nothing but what couldn't be read goes back to the drop zone once that is dismissed; one
     /// that holds names keeps them.
     @Test func dismissingWhatCouldNotBeReadLeavesNoEmptyList() async {

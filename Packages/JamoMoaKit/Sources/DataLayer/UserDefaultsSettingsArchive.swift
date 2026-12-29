@@ -28,7 +28,7 @@ public nonisolated struct UserDefaultsSettingsArchive: SettingsArchive {
     }
 
     public var hasPortableSettings: Bool {
-        !portableSettings.isEmpty
+        portableSettings.keys.contains { !SettingKeys.ownRecordKeys.contains($0) }
     }
 
     /// An XML property list's.

@@ -30,6 +30,15 @@ public nonisolated enum ItemList: Sendable, CaseIterable {
     case manualRowActions
     /// The buttons the Watched Folders window's rows show.
     case watchedRowActions
+
+    /// Whether the list is a record the app keeps for itself — written as a bar is first read, whatever the user does —
+    /// and not something the user chose. Alone, such a record is no setting that was changed.
+    public var isOwnRecord: Bool {
+        switch self {
+        case .manualQuickOptionsOffered, .watchedQuickOptionsOffered: true
+        case .manualQuickOptions, .watchedQuickOptions, .manualRowActions, .watchedRowActions: false
+        }
+    }
 }
 
 /// The language the app's interface is in: the system's, or one the user chose in the app.

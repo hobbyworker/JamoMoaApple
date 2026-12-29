@@ -138,9 +138,11 @@ struct MarkdownView: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(12)
+                // A fill that tints over whatever is behind it: the text background's own colour is the sheet's in
+                // light mode, and the block had no edge there.
                 .background(
                     RoundedRectangle(cornerRadius: 6)
-                        .fill(Color(nsColor: .textBackgroundColor).opacity(0.35))
+                        .fill(Color(nsColor: .quaternarySystemFill))
                 )
         case .rule:
             Divider()

@@ -77,6 +77,9 @@ nonisolated enum SettingKeys {
         .union(ItemList.allCases.map { key($0) })
         .union([language, appleLanguages])
 
+    /// The portable keys the app writes for itself (``ItemList/isOwnRecord``), stored from the first launch on.
+    static let ownRecordKeys: Set<String> = Set(ItemList.allCases.filter(\.isOwnRecord).map { key($0) })
+
     /// The namespace a settings file carries whole: the shortcut library's, which holds only the summon shortcuts.
     static let portablePrefixes = [shortcutPrefix]
 

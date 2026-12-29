@@ -164,13 +164,17 @@ public extension Sequence where Element == ItemRow {
 /// An entry the walk couldn't read (a folder without permission, a file that vanished) — kept and reported, never
 /// dropped.
 public nonisolated struct ScanProblem: Identifiable, Sendable, Equatable {
-    public let path: String
+    /// Where it is — `nil` when that can't be told. An item dropped and gone before it was read arrives as a reference
+    /// that leads nowhere: it has no path to name.
+    public let path: String?
     public let failure: FailureReason
-    public var id: String { path }
+    /// Its place among the list's problems: two without a path are still two.
+    public let id: Int
 
-    init(_ failure: ScanFailure) {
-        path = failure.path
+    init(_ failure: ScanFailure, at index: Int) {
+        path = failure.path.isEmpty ? nil : failure.path
         self.failure = FailureReason(failure.failure)
+        id = index
     }
 }
 
@@ -189,7 +193,7 @@ public nonisolated struct ReviewList: Sendable, Equatable {
 
     init(_ plan: NormalizationPlan) {
         items = plan.items.map(ItemRow.init)
-        scanFailures = plan.scanFailures.map(ScanProblem.init)
+        scanFailures = plan.scanFailures.enumerated().map { ScanProblem($0.element, at: $0.offset) }
         composableCount = plan.composableCount
         decomposableCount = plan.decomposableCount
         failedCount = plan.failedCount

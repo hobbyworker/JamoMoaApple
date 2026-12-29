@@ -75,6 +75,15 @@ struct WatchedFoldersView: View {
         .background(WindowOpenStateTracker(windowID: WindowID.watchedFolders, restoration: restoration))
         .onAppear { ensureSelection() }
         .onChange(of: coordinator.folders) { ensureSelection() }
+        // A Command-click on the selected row takes the selection away. With folders in the list the other side would
+        // say there are none: the row stays selected.
+        .onChange(of: selectedFolderID) { previous, current in
+            if current == nil, let previous, coordinator.folder(previous) != nil {
+                selectedFolderID = previous
+            } else {
+                ensureSelection()
+            }
+        }
         // A folder picked in the panel that couldn't be added — what to tell is the coordinator's.
         .alert(Text(verbatim: coordinator.addFailure?.title ?? ""),
                isPresented: Binding(get: { coordinator.addFailure != nil },
@@ -436,7 +445,7 @@ private struct FolderDetailView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 8)
         .background(.yellow.opacity(0.12))
-        .help(Text(verbatim: failures.map { "\($0.path) — \($0.failure.text)" }
+        .help(Text(verbatim: failures.map { [$0.path, $0.failure.text].compactMap { $0 }.joined(separator: " — ") }
             .joined(separator: "\n")))
     }
 

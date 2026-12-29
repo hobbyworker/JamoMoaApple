@@ -89,6 +89,22 @@ struct SettingsFileTests {
         #expect(makeArchive().hasPortableSettings)
     }
 
+    /// What each bar has offered is written as the bar is first read: a first launch stores it, with nothing changed.
+    @Test func recordsTheAppKeepsForItselfAreNoSettingToExport() throws {
+        defer { clean() }
+        store([
+            "quickOptions.barItems.offered": .array([.string("a")]),
+            "quickOptions.watchedBarItems.offered": .array([.string("b")]),
+        ])
+        #expect(!makeArchive().hasPortableSettings)
+        // They travel once there is a setting to carry: a file without them would bring removed options back.
+        store(["quickOptions.barItems": .array([.string("a")])])
+        #expect(makeArchive().hasPortableSettings)
+        let file = try PropertyListSerialization.propertyList(from: makeArchive().exportData(), format: nil)
+        #expect(Set((file as? [String: Any] ?? [:]).keys)
+            == ["quickOptions.barItems", "quickOptions.barItems.offered", "quickOptions.watchedBarItems.offered"])
+    }
+
     @Test func theTravellingKeysAreTheListedOnesAndPrefixes() throws {
         defer { clean() }
         let portable = ["showsDockIcon", "appearanceMode", "uiLanguageOverride", "AppleLanguages",

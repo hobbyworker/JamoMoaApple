@@ -29,7 +29,8 @@ public nonisolated enum SettingsImportMode: Sendable, Equatable {
 /// added, and a reset that leaves settings behind isn't one. The watched folders go too — sparing them would leave the
 /// app visibly un-reset, still watching.
 public nonisolated protocol SettingsArchive: Sendable {
-    /// Whether any portable setting is stored — with none, there is nothing to export.
+    /// Whether any portable setting the user changed is stored — with none, there is nothing to export. A record the
+    /// app keeps for itself (``ItemList/isOwnRecord``) travels in a settings file, and alone is none.
     var hasPortableSettings: Bool { get }
     /// The filename extension a settings file takes — the form is the archive's.
     var fileExtension: String { get }
