@@ -11,7 +11,9 @@ import zlib
 /// number of entries outgrows its field.
 ///
 /// The archive is written in a folder of its own on the same volume and renamed into place once it is whole — and the
-/// volume has all of it (``WrittenFile``).
+/// volume has all of it (``WrittenFile``). Where a file that is moved keeps a mark of the app's
+/// (``DownloadMark/staysOnMovedItems(inFolderOf:)``) it is written in its place instead, and one that is to replace a
+/// file is copied there once it is whole.
 ///
 /// Its name is composed, like the names in it — but where the volume takes the two spellings of a name for two names, it
 /// is the one handed over: that is the name the user was asked about, should there be a file to replace, and the one
@@ -19,16 +21,23 @@ import zlib
 public nonisolated struct ZipArchiveWriter: ArchiveWriting {
     /// The zone a zip's times are told in — they are local times, with no zone of their own.
     private let timeZone: TimeZone
-    /// The folders the archives under way are written in.
-    private let workFolders = UnfinishedItems()
+    /// Whether an archive is to be made in its place, for a file that is moved there keeps a mark.
+    private let isMadeInPlace: @Sendable (URL) -> Bool
+    /// The folders the archives under way are written in, and those that are written in their place.
+    private let unfinished = UnfinishedItems()
 
     public init(timeZone: TimeZone) {
+        self.init(timeZone: timeZone, isMadeInPlace: DownloadMark.staysOnMovedItems)
+    }
+
+    init(timeZone: TimeZone, isMadeInPlace: @escaping @Sendable (URL) -> Bool) {
         self.timeZone = timeZone
+        self.isMadeInPlace = isMadeInPlace
     }
 
     public var fileExtension: String { "zip" }
 
-    private var isToStop: Bool { Task.isCancelled || workFolders.hasEnded }
+    private var isToStop: Bool { Task.isCancelled || unfinished.hasEnded }
 
     public func write(_ entries: [ArchiveEntry], to url: URL,
                       onProgress: @escaping (Double) -> Void) throws(ArchiveFailure) {
@@ -37,33 +46,14 @@ public nonisolated struct ZipArchiveWriter: ArchiveWriting {
             return try Source(entry)
         }
 
-        let workFolder: URL
-        do {
-            workFolder = try WrittenFile.workFolder(for: url)
-        } catch {
-            throw .unwritable(error)
-        }
-        let givenName = url.lastPathComponent
-        let composedName = NameForm.composed(givenName)
-        let workPath = workFolder.path + "/" + composedName
-        defer {
-            UnfinishedItems.remove(workFolder, made: [workPath])
-            workFolders.finish(workFolder)
-        }
-        guard workFolders.begin(workFolder) else { throw .cancelled }
-
-        var progress = ReadingProgress(total: sources.reduce(0) { $0 + $1.size }, report: onProgress)
-        try writeArchive(of: sources, at: workPath, progress: &progress)
-
-        // POSIX, not `FileManager`, which would decompose the archive's own name.
         let folder = url.deletingLastPathComponent()
-        var info = stat()
-        let findsEitherSpelling = lstat(workFolder.path + "/" + NameForm.decomposed(givenName), &info) == 0
-        let name = findsEitherSpelling ? composedName : givenName
-        if isToStop { throw .cancelled }
-        guard rename(workPath, SystemPath.reaching(folder.path, room: Int(NAME_MAX)) + "/" + name) == 0 else {
-            throw Self.unwritable()
+        let progress = ReadingProgress(total: sources.reduce(0) { $0 + $1.size }, report: onProgress)
+        if isMadeInPlace(url) {
+            let path = try writeInPlace(sources, to: url, progress: progress)
+            try? sources.lazy.compactMap { DownloadMark(of: $0.path) }.first?.putBack(at: path)
+            return
         }
+        let name = try writeAndMove(sources, to: url, progress: progress)
         // One that replaces a file keeps that file's spelling of the name — composed now, if it has to be. The archive
         // is whole either way.
         let fileSystem = FileSystemRepository()
@@ -76,12 +66,126 @@ public nonisolated struct ZipArchiveWriter: ArchiveWriting {
     }
 
     public func abandonArchives() {
-        workFolders.end()
+        unfinished.end()
     }
 
-    private func writeArchive(of sources: [Source], at path: String,
-                              progress: inout ReadingProgress) throws(ArchiveFailure) {
-        var output = try OutputFile(path: path)
+    /// Writes the archive in a folder of its own and moves it into its place, under the name this returns.
+    private func writeAndMove(_ sources: [Source], to url: URL,
+                              progress: ReadingProgress) throws(ArchiveFailure) -> String {
+        let givenName = url.lastPathComponent
+        let composedName = NameForm.composed(givenName)
+        return try inWorkFolder(for: url, fileName: composedName) { folder, workPath throws(ArchiveFailure) in
+            try writeArchive(of: sources, to: try OutputFile(path: workPath), at: workPath, progress: progress)
+
+            // POSIX, not `FileManager`, which would decompose the archive's own name.
+            var info = stat()
+            let findsEitherSpelling = lstat(folder.path + "/" + NameForm.decomposed(givenName), &info) == 0
+            let name = findsEitherSpelling ? composedName : givenName
+            if isToStop { throw .cancelled }
+            guard rename(workPath, Self.path(of: name, besides: url)) == 0 else { throw Self.unwritable() }
+            return name
+        }
+    }
+
+    /// Writes the archive where it is to be, and returns the path it is at. One that is to replace a file is written in
+    /// a folder of its own first and copied there once it is whole.
+    ///
+    /// The path is the decomposed one, which such a volume finds the file by as well — it stores the name composed,
+    /// whichever it is given. macOS 14 has two files in mind for one that is asked for under both spellings, and one of
+    /// them is still there when the other is gone: what is done to it then is written over what has taken its place on
+    /// the disk. Foundation and the Finder ask for the decomposed one.
+    private func writeInPlace(_ sources: [Source], to url: URL,
+                              progress: ReadingProgress) throws(ArchiveFailure) -> String {
+        var info = stat()
+        let name = url.lastPathComponent
+        let decomposed = Self.path(of: NameForm.decomposed(name), besides: url)
+        let isFound = lstat(decomposed, &info) == 0
+        let path = isFound || errno != ENAMETOOLONG ? decomposed : Self.path(of: NameForm.composed(name), besides: url)
+
+        if isFound || lstat(path, &info) == 0 {
+            try inWorkFolder(for: url, fileName: "new") { _, workPath throws(ArchiveFailure) in
+                try writeArchive(of: sources, to: try OutputFile(path: workPath), at: workPath, progress: progress)
+                if isToStop { throw .cancelled }
+                // The copy takes room for two, and time. Where it can't be done the archive is moved after all.
+                guard copy(workPath, over: path) || rename(workPath, path) == 0 else { throw Self.unwritable() }
+            }
+            return path
+        }
+        guard unfinished.begin(url) else { throw .cancelled }
+        defer { unfinished.finish(url) }
+        // Not made is not to be taken away: somebody else's file may be there by now.
+        let output = try OutputFile(path: path)
+        do throws(ArchiveFailure) {
+            try writeArchive(of: sources, to: output, at: path, progress: progress)
+            if isToStop { throw .cancelled }
+        } catch {
+            unlink(path)
+            throw error
+        }
+        return path
+    }
+
+    /// Hands `body` a new folder on the volume `url` is on and the path of a file to make in it, and takes both away.
+    private func inWorkFolder<Result>(
+        for url: URL, fileName: String, _ body: (URL, String) throws(ArchiveFailure) -> Result
+    ) throws(ArchiveFailure) -> Result {
+        let folder: URL
+        do {
+            folder = try WrittenFile.workFolder(for: url)
+        } catch {
+            throw .unwritable(error)
+        }
+        let path = folder.path + "/" + fileName
+        defer {
+            UnfinishedItems.remove(folder, made: [path])
+            unfinished.finish(folder)
+        }
+        guard unfinished.begin(folder) else { throw .cancelled }
+        return try body(folder, path)
+    }
+
+    /// Replaces the file at `path` with a copy of the finished archive at `source`. `false` when there is no room for
+    /// that — nothing has changed then — or it didn't come to its end: nothing is at `path` then. The archive is still
+    /// whole where it was written either way.
+    ///
+    /// ExFAT takes a file away only by the spelling it was made with while the disk stays attached: one another app
+    /// made under the composed name is found under either, and isn't there to `unlink` under the decomposed one.
+    func copy(_ source: String, over path: String) -> Bool {
+        var archive = stat(), volume = statfs()
+        guard lstat(source, &archive) == 0, statfs(source, &volume) == 0,
+              UInt64(archive.st_size) < volume.f_bavail * UInt64(volume.f_bsize) else { return false }
+        let input = open(source, O_RDONLY | O_CLOEXEC)
+        guard input >= 0 else { return false }
+        defer { Darwin.close(input) }
+        guard unlink(path) == 0 || unlink(NameForm.composed(path)) == 0,
+              var output = try? OutputFile(path: path) else { return false }
+        var buffer = [UInt8](repeating: 0, count: 1 << 20)
+        do {
+            while true {
+                let count = Darwin.read(input, &buffer, buffer.count)
+                if count < 0, errno == EINTR { continue }
+                if count == 0 { break }
+                guard count > 0, !isToStop else { throw ArchiveFailure.cancelled }
+                try output.write(buffer[..<count])
+            }
+            try output.close(at: path)
+            return true
+        } catch {
+            unlink(path)
+            return false
+        }
+    }
+
+    /// The path of `name` in the folder of `url`.
+    private static func path(of name: String, besides url: URL) -> String {
+        SystemPath.reaching(url.deletingLastPathComponent().path, room: Int(NAME_MAX)) + "/" + name
+    }
+
+    /// Writes the archive to `output`, the file at `path`, and closes it.
+    private func writeArchive(of sources: [Source], to output: consuming OutputFile, at path: String,
+                              progress: ReadingProgress) throws(ArchiveFailure) {
+        var output = output
+        var progress = progress
         var directory = [UInt8]()
         var bench = try Workbench()
         for source in sources {

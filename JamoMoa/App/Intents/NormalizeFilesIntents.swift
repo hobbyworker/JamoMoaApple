@@ -6,12 +6,13 @@ import Presentation
 /// *returned* (counts + dialog), never thrown — a Shortcuts loop over 500
 /// files must not abort at item 3.
 enum NormalizationIntentError: Error, CustomLocalizedStringResourceConvertible {
-    /// No file reached the app: none was chosen, or Shortcuts couldn't hand over the ones that were — on some
-    /// volumes it can't make a file reachable for the app, and the value arrives empty.
+    /// No file reached the app: none was chosen, or Shortcuts couldn't hand over the ones that were — for a path with
+    /// a composed name in it, and on some volumes, it can't make a file reachable for the app, and the value arrives
+    /// empty.
     case noFilesReceived
 
     var localizedStringResource: LocalizedStringResource {
-        "The app received no files. If you did choose some, Shortcuts couldn't hand them over — that happens with files on some volumes, exFAT and NFS among them. Convert those in the Manual Convert window or from the Finder's Services menu."
+        "The app received no files. If you did choose some, Shortcuts couldn't hand them over — that happens with a file whose name is already composed, a file in a folder whose name is composed, and files on some volumes, NFS among them. Convert those in the Manual Convert window or from the Finder's Services menu."
     }
 }
 

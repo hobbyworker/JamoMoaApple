@@ -93,9 +93,10 @@ dạng của tên nào và báo điều đó ngay trong cửa sổ. Để ghép 
 tệp sang đĩa của máy Mac, ghép tên rồi đưa trở lại. Ổ đĩa coi hai dạng là hai tên khác nhau được xử lý giống hệt thư mục
 chia sẻ NFS.
 
-**Phím tắt và một số ổ đĩa.** Ứng dụng Phím tắt không chuyển được tệp trên một số ổ đĩa cho ứng dụng — trên macOS 27.2,
-tệp trên exFAT và NFS là như vậy. Khi đó thao tác sẽ báo là không nhận được tệp. Hãy chuyển đổi những tệp đó trong cửa
-sổ Chuyển đổi thủ công hoặc từ menu Dịch vụ của Finder.
+**Những tệp Phím tắt không chuyển được.** Ứng dụng Phím tắt không chuyển được một số tệp cho ứng dụng — trên macOS 27.3,
+đó là tệp có tên đã ở dạng ghép, tệp nằm trong thư mục có tên ở dạng ghép và tệp trên NFS; trên 27.2, cả tệp trên exFAT
+nữa. Khi đó thao tác sẽ báo là không nhận được tệp. Hãy chuyển đổi những tệp đó trong cửa sổ Chuyển đổi thủ công hoặc từ
+menu Dịch vụ của Finder.
 
 **Điều không được bảo đảm.** Có một trường hợp mà những cam kết ở trên không với tới. Khi bạn đang làm việc với tên trên ổ
 đĩa như vậy, ứng dụng cũng báo điều này ngay trong cửa sổ, ở phần **Chi tiết**.

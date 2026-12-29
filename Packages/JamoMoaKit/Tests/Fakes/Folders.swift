@@ -49,6 +49,14 @@ public nonisolated final class FakeFolderEventSource: FolderEventSource, @unchec
         lock.unlock()
         for registration in live { registration.handler(event) }
     }
+
+    /// Delivers `event` to every watch there was, ended ones too — an event that was on its way when its watch ended.
+    public func fireLate(_ event: FolderEvent) {
+        lock.lock()
+        let all = registrations
+        lock.unlock()
+        for registration in all { registration.handler(event) }
+    }
 }
 
 /// Bookmarks without real security-scoped bookmarks: the "bookmark" is just the path's UTF-8 bytes.
@@ -131,7 +139,8 @@ public nonisolated final class FakeScopedAccess: ScopedAccess, @unchecked Sendab
 
 /// ``FileCopying`` onto an ``InMemoryFileSystem``: the copy appears as a new entry.
 public nonisolated final class InMemoryCopier: FileCopying, @unchecked Sendable {
-    // `@unchecked Sendable`: `failing` and `whileCopying` are set before a copy is asked for; what changes is under `lock`.
+    // `@unchecked Sendable`: `failing`, `whileCopying` and `passedOver` are set before a copy is asked for; what changes
+    // is under `lock`.
     private let lock = NSLock()
     private let fileSystem: InMemoryFileSystem
     private var isAbandoned = false
@@ -139,18 +148,22 @@ public nonisolated final class InMemoryCopier: FileCopying, @unchecked Sendable 
     public var failing: Set<String> = []
     /// What happens in the middle of a copy.
     public var whileCopying: @Sendable () -> Void = {}
+    /// How many sockets, pipes and devices each copy says it passed over.
+    public var passedOver = 0
 
     public init(fileSystem: InMemoryFileSystem) {
         self.fileSystem = fileSystem
     }
 
-    public func copyItem(at source: URL, to destination: URL) throws(FileFailure) {
+    @discardableResult
+    public func copyItem(at source: URL, to destination: URL) throws(FileFailure) -> Int {
         if failing.contains(source.path) { throw .fake(.fileWriteNoPermission) }
         whileCopying()
         let entry = try fileSystem.rawEntry(at: source)
         // A name that is taken is left alone, as the real copier leaves it.
         if (try? fileSystem.rawEntry(at: destination)) != nil { throw .fake(.fileWriteFileExists) }
         fileSystem.add(destination.path, isDirectory: entry.isDirectory)
+        return passedOver
     }
 
     /// Whether ``abandonCopies()`` was called.

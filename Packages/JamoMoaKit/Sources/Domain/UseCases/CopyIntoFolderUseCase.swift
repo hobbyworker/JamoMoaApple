@@ -23,11 +23,12 @@ public nonisolated struct CopyIntoFolderUseCase: Sendable {
         do {
             existing = TakenNames(try fileSystem.rawEntries(inDirectory: destination).map(\.rawName))
         } catch {
-            return FolderCopyOutcome(copiedCount: 0, failures: sources.map {
+            return FolderCopyOutcome(copiedCount: 0, leftOut: 0, failures: sources.map {
                 .init(name: $0.lastPathComponent, failure: error)
             })
         }
         var copiedCount = 0
+        var leftOut = 0
         var failures: [FolderCopyOutcome.Failure] = []
         for source in sources {
             do throws(FileFailure) {
@@ -35,14 +36,14 @@ public nonisolated struct CopyIntoFolderUseCase: Sendable {
                 let isDirectory = try fileSystem.rawEntry(at: source).isDirectory
                 let name = Self.availableName(source.lastPathComponent, isDirectory: isDirectory, existing: existing)
                 if isDirectory, fileSystem.isInside(destination, folder: source) { throw .goesIntoItself }
-                try copier.copyItem(at: source, to: destination.appendingPathComponent(name))
+                leftOut += try copier.copyItem(at: source, to: destination.appendingPathComponent(name))
                 existing.insert(name)
                 copiedCount += 1
             } catch {
                 failures.append(.init(name: source.lastPathComponent, failure: error))
             }
         }
-        return FolderCopyOutcome(copiedCount: copiedCount, failures: failures)
+        return FolderCopyOutcome(copiedCount: copiedCount, leftOut: leftOut, failures: failures)
     }
 
     /// Finder-style collision avoidance: `이름.txt` → `이름 2.txt` → `이름 3.txt`.
@@ -98,10 +99,13 @@ public nonisolated struct FolderCopyOutcome: Sendable {
     }
 
     public var copiedCount: Int
+    /// How many sockets, pipes and devices in the copied folders were passed over: they have no contents.
+    public var leftOut: Int
     public var failures: [Failure]
 
-    init(copiedCount: Int, failures: [Failure]) {
+    init(copiedCount: Int, leftOut: Int, failures: [Failure]) {
         self.copiedCount = copiedCount
+        self.leftOut = leftOut
         self.failures = failures
     }
 }

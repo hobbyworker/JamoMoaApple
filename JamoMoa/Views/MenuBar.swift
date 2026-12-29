@@ -30,6 +30,8 @@ struct StatusBarLabel: View {
     let developerLog: DeveloperLog
     /// Told once the launch's windows have been asked for.
     let extraFeature: (any ExtraFeature)?
+    /// What the item is called where it is heard and not seen.
+    let appName: String
 
     @AppStorage(AppearanceMode.userDefaultsKey) private var appearance = AppearanceMode.system.keptName
 
@@ -106,10 +108,12 @@ struct StatusBarLabel: View {
     /// no explicit `.frame`.
     @ViewBuilder
     private var statusItemImage: some View {
+        // Named after the app: left alone, VoiceOver reads the picture's own name.
         if NSImage(named: "MenuBarIcon") != nil {
-            Image("MenuBarIcon")
+            Image("MenuBarIcon", label: Text(verbatim: appName))
         } else {
             Image(systemName: "doc.text")
+                .accessibilityLabel(Text(verbatim: appName))
         }
     }
 }

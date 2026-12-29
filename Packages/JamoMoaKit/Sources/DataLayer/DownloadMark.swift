@@ -60,6 +60,17 @@ nonisolated struct DownloadMark {
         }
     }
 
+    /// Whether, on the volume `item` is to be on, a file moved into its place keeps the mark macOS put on it as it was
+    /// made: every file a sandboxed app makes outside the places the user chose is marked as the app's (`0086`), and
+    /// moving it to such a place takes that off — but not on an exFAT or FAT disk. The mark stays then, nothing the app
+    /// may do takes it off, and it goes on to what is unpacked from an archive: a script or an app in it is "damaged"
+    /// to macOS. A file made in its place has none.
+    static func staysOnMovedItems(inFolderOf item: URL) -> Bool {
+        var volume = statfs()
+        guard statfs(item.deletingLastPathComponent().path, &volume) == 0 else { return false }
+        return ["exfat", "msdos"].contains(FileSystemRepository.typeName(of: volume))
+    }
+
     private static func read(_ path: String) -> String? {
         var buffer = [UInt8](repeating: 0, count: 1024)
         let count = path.withCString { getxattr($0, attribute, &buffer, buffer.count, 0, XATTR_NOFOLLOW) }
@@ -77,6 +88,9 @@ nonisolated struct DownloadMark {
             guard errno == ENOENT else { throw FileFailure(posixCode: errno) }
             return false
         }
-        return exact.st_dev == decomposed.st_dev && exact.st_ino == decomposed.st_ino
+        // A file made a moment ago can have two numbers on an exFAT disk, one under each spelling (macOS 14): a file
+        // gets another there with its first contents, and what the system remembers of it keeps the first.
+        return exact.st_dev == decomposed.st_dev
+            && (exact.st_ino == decomposed.st_ino || SystemPath.takesEitherSpelling(at: path))
     }
 }

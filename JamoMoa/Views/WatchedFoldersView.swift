@@ -544,6 +544,9 @@ private struct FolderDetailView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .animation(.easeInOut(duration: 0.2), value: isActivityExpanded)
+            // A group of its own from the start. Collapsed, the strip holds one button, and SwiftUI makes the two one
+            // element — which then stays one when the lines appear, spread over them, and VoiceOver finds no lines.
+            .accessibilityElement(children: .contain)
             // Right-click anywhere on the strip, collapsed or open. No visible
             // button: the collapsed form is one line, and a trash icon on it
             // would compete with the entry it is there to show. Clearing the

@@ -74,11 +74,100 @@ struct FileServicesTests {
         #expect(reader.metadata(of: folder.url.appendingPathComponent("missing")) == nil)
     }
 
+    /// An item is read under the path as it is spelled; where that finds nothing, under the decomposed spelling —
+    /// only where the volume finds a name under either, and only where the two spellings differ.
+    @Test func anItemNotFoundAsSpelledIsReadUnderItsDecomposedSpelling() {
+        let composed = "/share/한글.txt".precomposedStringWithCanonicalMapping
+        let decomposed = composed.decomposedStringWithCanonicalMapping
+        func read(_ found: String, either: Bool, from path: String) -> (found: String?, asked: [String]) {
+            var asked: [String] = []
+            let result = SystemPath.underEitherSpelling(path, takesEitherSpelling: { _ in either }) { spelling in
+                asked.append(spelling)
+                return spelling.unicodeScalars.elementsEqual(found.unicodeScalars) ? spelling : nil
+            }
+            return (result, asked)
+        }
+        func same(_ one: [String], _ other: [String]) -> Bool {
+            one.map { Array($0.unicodeScalars) } == other.map { Array($0.unicodeScalars) }
+        }
+
+        // Found as spelled: nothing more is asked.
+        #expect(same(read(composed, either: true, from: composed).asked, [composed]))
+        // Found under the decomposed spelling only, on a volume where the two are one name.
+        let listed = read(decomposed, either: true, from: composed)
+        #expect(listed.found.map { Array($0.unicodeScalars) } == Array(decomposed.unicodeScalars))
+        #expect(same(listed.asked, [composed, decomposed]))
+        // Where the two spellings are two names, the other one is another item's.
+        let apart = read(decomposed, either: false, from: composed)
+        #expect(apart.found == nil)
+        #expect(same(apart.asked, [composed]))
+        // A name with one spelling is asked once.
+        #expect(read(decomposed, either: true, from: "/share/plain.txt").asked == ["/share/plain.txt"])
+        #expect(same(read(composed, either: true, from: decomposed).asked, [decomposed]))
+    }
+
     @Test func aURLWithoutAScopeGrantsNothingAndEndsQuietly() throws {
         let folder = try TemporaryFolder()
         let token = SecurityScopedAccess().begin(folder.url)
         token.end()
         token.end()
+    }
+
+    /// What a volume answers when it won't take a resource fork or an extended attribute is one cause, whatever the
+    /// code — unless the code tells a cause of its own. A file's own failure stays what its code says.
+    @Test func aCopyThatFailsOverWhatAFileComesWith() {
+        for code in [EINVAL, ENOTSUP, E2BIG, ERANGE] {
+            #expect(FileManagerCopier.failure(code, over: .attribute).cause == .losesForkOrAttribute)
+            #expect(FileManagerCopier.failure(code, over: .attribute).code == Int(code))
+            #expect(FileManagerCopier.failure(code, over: .link).cause == .losesLink)
+            #expect(FileManagerCopier.failure(code, over: .file).cause == nil)
+        }
+        for part in [FileManagerCopier.Part.attribute, .link] {
+            #expect(FileManagerCopier.failure(ENOSPC, over: part).cause == .noSpace)
+            #expect(FileManagerCopier.failure(EACCES, over: part).cause == .notAllowed)
+            #expect(FileManagerCopier.failure(EIO, over: part).cause == .deviceError)
+        }
+    }
+
+    /// A link is copied as itself, wherever it leads — in a folder, and alone — with its own dates and attributes.
+    @Test func aLinkGoesAlongAsItIs() throws {
+        let folder = try TemporaryFolder()
+        let box = folder.url.appendingPathComponent("box", isDirectory: true)
+        try FileManager.default.createDirectory(at: box, withIntermediateDirectories: false)
+        try Data("x".utf8).write(to: box.appendingPathComponent("a.txt"))
+        for (name, target) in [("near", "a.txt"), ("nowhere", "../gone"), ("folder", ".")] {
+            let link = box.path + "/" + name
+            #expect(symlink(target, link) == 0)
+            #expect(setxattr(link, "com.example.note", "note", 4, 0, XATTR_NOFOLLOW) == 0)
+            var times = [timeval(tv_sec: 1_000_000_000, tv_usec: 0), timeval(tv_sec: 1_000_000_000, tv_usec: 0)]
+            #expect(lutimes(link, &times) == 0)
+        }
+
+        let copy = folder.url.appendingPathComponent("copy", isDirectory: true)
+        try FileManagerCopier().copyItem(at: box, to: copy)
+        let alone = folder.url.appendingPathComponent("alone")
+        try FileManagerCopier().copyItem(at: box.appendingPathComponent("nowhere"), to: alone)
+
+        let copies = [("near", "a.txt"), ("nowhere", "../gone"), ("folder", ".")].map { (copy.path + "/" + $0, $1) }
+        for (link, target) in copies + [(alone.path, "../gone")] {
+            #expect(try FileManager.default.destinationOfSymbolicLink(atPath: link) == target)
+            #expect(getxattr(link, "com.example.note", nil, 0, 0, XATTR_NOFOLLOW) == 4)
+            var info = stat()
+            #expect(lstat(link, &info) == 0 && info.st_mtimespec.tv_sec == 1_000_000_000)
+        }
+    }
+
+    /// A resource fork and an extended attribute go along where the volume takes them.
+    @Test func aResourceForkGoesAlong() throws {
+        let folder = try TemporaryFolder()
+        let source = folder.file("fork.txt", contents: Data("x".utf8))
+        #expect(setxattr(source.path, XATTR_RESOURCEFORK_NAME, "fork", 4, 0, 0) == 0)
+        #expect(setxattr(source.path, "com.example.note", "note", 4, 0, 0) == 0)
+        let copy = folder.url.appendingPathComponent("copy.txt")
+
+        try FileManagerCopier().copyItem(at: source, to: copy)
+        #expect(getxattr(copy.path, XATTR_RESOURCEFORK_NAME, nil, 0, 0, 0) == 4)
+        #expect(getxattr(copy.path, "com.example.note", nil, 0, 0, 0) == 4)
     }
 
     /// Not over what is there already — which stays as it is.
@@ -194,8 +283,10 @@ struct FileServicesTests {
         let copy = folder.url.appendingPathComponent("copy", isDirectory: true)
         defer { for box in [source, copy] { chmod(box.path + "/shut", 0o755) } }
 
-        try FileManagerCopier().copyItem(at: source, to: copy)
+        let passedOver = try FileManagerCopier().copyItem(at: source, to: copy)
 
+        // The pipe isn't in the copy, and is counted.
+        #expect(passedOver == 1)
         #expect(try FileManager.default.contentsOfDirectory(atPath: copy.path).sorted() == ["link", "shut"])
         #expect(try FileManager.default.destinationOfSymbolicLink(atPath: copy.path + "/link") == "nowhere")
         #expect(try Data(contentsOf: copy.appendingPathComponent("shut/한글.txt")) == Data("in".utf8))

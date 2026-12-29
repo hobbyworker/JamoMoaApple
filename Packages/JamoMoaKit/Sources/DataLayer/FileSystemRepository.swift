@@ -23,22 +23,32 @@ public nonisolated struct FileSystemRepository: FileSystemGateway {
     private let volume: @Sendable (_ folder: String, _ item: String) -> Volume
     /// Puts back on the item at a path the mark a rename took away.
     private let putBack: @Sendable (_ mark: DownloadMark, _ path: String) throws(FileFailure) -> Void
+    /// Asks the volume itself for the item at a path (``reach(_:)``).
+    private let reach: @Sendable (_ path: String) -> Reach
+    /// The time since the Mac started, in nanoseconds.
+    private let uptime: @Sendable () -> UInt64
     /// What ``endRenames()`` waits for.
     private let renames = RenamesUnderWay()
+    /// The folders a volume didn't find a moment ago.
+    private let unfound = FoldersUnfound()
 
     public init() {
         self.init(renameExclusively: { renamex_np($0, $1, UInt32(RENAME_EXCL)) })
     }
 
     /// With another exclusive rename, on another kind of volume — a test's, answering as a volume without such a
-    /// rename does, or standing for a kind that wasn't measured.
+    /// rename does, or standing for a kind that wasn't measured — or one that doesn't find what it lists.
     init(renameExclusively: @escaping @Sendable (UnsafePointer<CChar>, UnsafePointer<CChar>) -> Int32,
          volume: @escaping @Sendable (_ folder: String, _ item: String) -> Volume = Volume.init(ofFolder:item:),
          putBack: @escaping @Sendable (_ mark: DownloadMark, _ path: String) throws(FileFailure) -> Void
-             = { mark, path throws(FileFailure) in try mark.putBack(at: path) }) {
+             = { mark, path throws(FileFailure) in try mark.putBack(at: path) },
+         reach: @escaping @Sendable (_ path: String) -> Reach = FileSystemRepository.reach,
+         uptime: @escaping @Sendable () -> UInt64 = { DispatchTime.now().uptimeNanoseconds }) {
         self.renameExclusively = renameExclusively
         self.volume = volume
         self.putBack = putBack
+        self.reach = reach
+        self.uptime = uptime
     }
 
     /// What a rename goes by on a volume.
@@ -354,29 +364,45 @@ public nonisolated struct FileSystemRepository: FileSystemGateway {
         //
         // Where the item might be lost over its own other spelling, the destination is looked at before anything is
         // asked of the volume: whatever is found there — the item itself, or another — ends it.
-        let ownSpelling = Self.ownSpelling(on: volume(folderPath, oldPath))
-        // `String ==` is canonical equivalence: one name, whichever its spelling.
-        if ownSpelling == .needsNoRename, currentName == newName {
-            var info = stat()
-            guard oldPath.withCString({ lstat($0, &info) }) == 0 else { throw FileFailure(posixCode: errno) }
-            return
-        }
-        try renames.during { () throws(FileFailure) in
-            let mark = DownloadMark(of: oldPath)
-            // Undoing the rename afterwards wouldn't bring the mark back.
-            if let mark, !mark.canBePutBack { throw FileFailure(posixCode: ENAMETOOLONG).comingTo(.losesDownloadMark) }
-            try move(currentName, to: newName, in: folderPath, ownSpelling: ownSpelling)
-            guard let mark else { return }
-            do throws(FileFailure) {
-                try putBack(mark, newPath)
-            } catch {
-                // A download without its mark is one macOS wouldn't check. What failed leaves the item as it was: the
-                // old name, and the mark on it.
-                try? move(newName, to: currentName, in: folderPath, ownSpelling: ownSpelling)
-                try? putBack(mark, oldPath)
-                throw error.comingTo(.losesDownloadMark)
+        let volume = volume(folderPath, oldPath)
+        let ownSpelling = Self.ownSpelling(on: volume)
+        do throws(FileFailure) {
+            // `String ==` is canonical equivalence: one name, whichever its spelling.
+            if ownSpelling == .needsNoRename, currentName == newName {
+                try find(oldPath)
+                return
             }
+            try renames.during { () throws(FileFailure) in
+                let mark = DownloadMark(of: oldPath)
+                // Undoing the rename afterwards wouldn't bring the mark back.
+                if let mark, !mark.canBePutBack {
+                    throw FileFailure(posixCode: ENAMETOOLONG).comingTo(.losesDownloadMark)
+                }
+                try move(currentName, to: newName, in: folderPath, ownSpelling: ownSpelling)
+                guard let mark else { return }
+                do throws(FileFailure) {
+                    try putBack(mark, newPath)
+                } catch {
+                    // A download without its mark is one macOS wouldn't check. What failed leaves the item as it was:
+                    // the old name, and the mark on it.
+                    try? move(newName, to: currentName, in: folderPath, ownSpelling: ownSpelling)
+                    try? putBack(mark, oldPath)
+                    throw error.comingTo(.losesDownloadMark)
+                }
+            }
+        } catch where error.cause == .notFound && Self.isOutOfReach(currentName, in: folderPath, on: volume) {
+            throw error.comingTo(.nameOutOfReach)
         }
+    }
+
+    /// Whether an item that wasn't found is one this Mac can't reach, rather than one that is gone: its folder lists
+    /// the name, in a spelling that isn't the composed one, on a volume that is asked for every name composed
+    /// (``nameKeeping(volumeType:)``). Another device stored the name decomposed; nothing asked for here finds it.
+    private static func isOutOfReach(_ name: String, in folderPath: String, on volume: Volume) -> Bool {
+        // Scalars, not `==`: `String` equality would call the two spellings the same.
+        nameKeeping(volumeType: volume.type) == .composed
+            && !name.unicodeScalars.elementsEqual(NameForm.composed(name).unicodeScalars)
+            && names(in: folderPath)?.contains { $0.unicodeScalars.elementsEqual(name.unicodeScalars) } ?? false
     }
 
     public func endRenames() {
@@ -405,6 +431,56 @@ public nonisolated struct FileSystemRepository: FileSystemGateway {
             if path.isEmpty { return false }
             path = path.folderAndName.folder
         }
+    }
+
+    /// Finds an item on a volume that is asked for every name composed (``OwnSpelling/needsNoRename``): found, its
+    /// name is stored composed and there is nothing to rename.
+    private func find(_ path: String) throws(FileFailure) {
+        let now = uptime()
+        let answer = unfound.holds(path, at: now) ? Reach.notFound(isFolder: true) : reach(path)
+        switch answer {
+        case .found:
+            return
+        case .unreadable(let code):
+            throw FileFailure(posixCode: code)
+        case .notFound(let isFolder):
+            if isFolder { unfound.add(path, at: now) }
+            throw FileFailure(posixCode: ENOENT)
+        }
+    }
+
+    /// What asking a volume for an item came to.
+    enum Reach: Equatable {
+        case found
+        /// The volume doesn't find it. A folder's answer is one to keep (``reach(_:)``).
+        case notFound(isFolder: Bool)
+        /// It couldn't be looked at — with the `errno`.
+        case unreadable(Int32)
+    }
+
+    /// Asks the volume itself for the item at a path. `lstat` alone doesn't: for half a minute after a folder was
+    /// listed, an SMB share answers it from the listing — for a name the server keeps decomposed too, which nothing
+    /// the share is asked for finds.
+    /// - Anything but a folder is opened, and the server is asked every time.
+    /// - A folder isn't opened on the server until something in it is asked for, so it is asked for through itself
+    ///   (`/.`). That tells the first time; for the next seconds the share answers that the folder is there. So a
+    ///   folder that wasn't found is asked for again only after a while (``FoldersUnfound``).
+    static func reach(_ path: String) -> Reach {
+        var info = stat()
+        guard path.withCString({ lstat($0, &info) }) == 0 else {
+            return errno == ENOENT ? .notFound(isFolder: false) : .unreadable(errno)
+        }
+        let isFolder = info.st_mode & S_IFMT == S_IFDIR
+        if isFolder {
+            // A folder that is there and closed answers with another code: found.
+            guard (path + "/.").withCString({ lstat($0, &info) }) != 0, errno == ENOENT else { return .found }
+        } else {
+            // The link itself, and never a wait for a pipe's other end. What is there and can't be opened is found.
+            let opened = path.withCString { open($0, O_RDONLY | O_SYMLINK | O_NONBLOCK | O_CLOEXEC) }
+            if opened >= 0 { close(opened) }
+            guard opened < 0, errno == ENOENT else { return .found }
+        }
+        return .notFound(isFolder: isFolder)
     }
 
     /// The rename itself, and nothing that goes with it.
@@ -621,5 +697,28 @@ private nonisolated final class RenamesUnderWay: Sendable {
     func end() {
         hasEnded.withLock { $0 = true }
         _ = underWay.wait(timeout: .now() + Self.patience)
+    }
+}
+
+/// The folders a volume didn't find, kept while asking again wouldn't tell (``FileSystemRepository/reach(_:)``).
+private nonisolated final class FoldersUnfound: Sendable {
+    /// Longer than a share was seen to go on answering that such a folder is there: under four seconds.
+    private static let span: UInt64 = 10 * NSEC_PER_SEC
+
+    private let askedAt = OSAllocatedUnfairLock(initialState: [String: UInt64]())
+
+    /// Whether the folder at a path was asked for within the span, and not found.
+    func holds(_ path: String, at now: UInt64) -> Bool {
+        askedAt.withLock { askedAt in
+            askedAt = askedAt.filter { now >= $0.value && now - $0.value < Self.span }
+            return askedAt[path] != nil
+        }
+    }
+
+    /// Counted from when the volume was asked: an answer that was kept isn't asked for, and doesn't start the span again.
+    func add(_ path: String, at now: UInt64) {
+        askedAt.withLock { askedAt in
+            if askedAt[path] == nil { askedAt[path] = now }
+        }
     }
 }

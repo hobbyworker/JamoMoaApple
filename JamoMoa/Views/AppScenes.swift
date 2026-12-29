@@ -143,6 +143,9 @@ struct WatchedFoldersWindow: Scene {
                                appInfo: appInfo,
                                restoration: restoration)
             }
+        // No smaller than the content's minimum with the title bar over it (440 + 32). Without a size of its own the
+        // window is offered one that is, and SwiftUI then never names its frame: where the window was put isn't kept.
+        .defaultSize(width: 900, height: 480)
         .windowResizability(.contentSize)
     }
 }

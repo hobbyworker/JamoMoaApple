@@ -181,7 +181,7 @@ struct JamoMoaApp: App {
             StatusBarLabel(viewModel: container.contentViewModel, compression: container.compression,
                            windowRequests: container.windowRequests,
                            restoration: container.windowRestoration, developerLog: container.developerLog,
-                           extraFeature: container.extraFeature)
+                           extraFeature: container.extraFeature, appName: container.appInfo.displayName)
         }
         .defaultAppStorage(container.appStorage)
     }

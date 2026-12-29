@@ -1,6 +1,7 @@
 @testable import DataLayer
 import Domain
 import Foundation
+import os
 import Testing
 
 /// The POSIX gateway against a real folder: names come back with the bytes on
@@ -481,6 +482,128 @@ struct FileSystemRepositoryTests {
                                             volume: { _, _ in .init(type: type, fsKitModuleOf: fsKitModuleOf) })
         try renaming.rename("\(nfd).txt", in: folder.url, to: "other.txt")
         #expect(try Data(contentsOf: folder.url.appendingPathComponent("other.txt")) == Data("x".utf8))
+    }
+
+    /// What the folder lists and the volume doesn't find is a name another device stored decomposed: nothing is
+    /// renamed, and the failure says which it is. What the folder doesn't list either is missing, as anywhere, and
+    /// what couldn't be looked at fails with what the system said.
+    @Test func aNameTheVolumeListsAndDoesNotFindIsOutOfReach() throws {
+        let folder = try TemporaryFolder()
+        _ = folder.file("\(nfd).txt", contents: Data("x".utf8))
+        func repository(finding answer: FileSystemRepository.Reach) -> FileSystemRepository {
+            FileSystemRepository(renameExclusively: { _, _ in
+                Issue.record("a rename was asked for")
+                return 0
+            }, volume: { _, _ in .init(type: "smbfs") }, reach: { _ in answer })
+        }
+        func composing(_ name: String, finding answer: FileSystemRepository.Reach) -> FileFailure? {
+            do {
+                try repository(finding: answer).rename(name.decomposedStringWithCanonicalMapping, in: folder.url,
+                                                       to: name.precomposedStringWithCanonicalMapping)
+                return nil
+            } catch {
+                return error
+            }
+        }
+
+        let outOfReach = composing("\(nfc).txt", finding: .notFound(isFolder: false))
+        #expect(outOfReach?.code == Int(ENOENT) && outOfReach?.cause == .nameOutOfReach)
+        #expect(composing("없음.txt", finding: .notFound(isFolder: false))?.cause == .notFound)
+        let unreadable = composing("\(nfc).txt", finding: .unreadable(EIO))
+        #expect(unreadable?.code == Int(EIO) && unreadable?.cause == .deviceError)
+        #expect(composing("\(nfc).txt", finding: .found) == nil)
+        let listed = try FileSystemRepository().rawEntries(inDirectory: folder.url)
+        #expect(listed.map { Array($0.rawName.unicodeScalars) } == [Array("\(nfd).txt".unicodeScalars)])
+    }
+
+    /// The same where the rename is asked for and the volume doesn't find the item — to its own other spelling or to
+    /// another name. Where names are kept as written, an item that isn't found is missing.
+    @Test(arguments: [("msdos", 27, true), ("exfat", 27, true), ("udf", nil, true), ("apfs", nil, false), ("nfs", nil, false)]
+          as [(String, Int?, Bool)])
+    func aRenameOfANameTheVolumeDoesNotFind(type: String, fsKitModuleOf: Int?, isOutOfReach: Bool) throws {
+        let folder = try TemporaryFolder()
+        _ = folder.file("\(nfd).txt", contents: Data("x".utf8))
+        _ = folder.file("plain.txt", contents: Data("x".utf8))
+        let repository = FileSystemRepository(renameExclusively: { _, _ in errno = ENOENT; return -1 },
+                                              volume: { _, _ in .init(type: type, fsKitModuleOf: fsKitModuleOf) })
+        func cause(renaming name: String, to newName: String) -> FileFailure.Cause? {
+            do {
+                try repository.rename(name, in: folder.url, to: newName)
+                return nil
+            } catch {
+                return error.cause
+            }
+        }
+        let expected: FileFailure.Cause = isOutOfReach ? .nameOutOfReach : .notFound
+        #expect(cause(renaming: "\(nfd).txt", to: "other.txt") == expected)
+        if type != "nfs" { #expect(cause(renaming: "\(nfd).txt", to: "\(nfc).txt") == expected) }
+        // A name with one spelling has nothing stored another way.
+        #expect(cause(renaming: "plain.txt", to: "other.txt") == .notFound)
+    }
+
+    /// A folder the volume didn't find isn't asked for again for some seconds — asked again at once, a share answers
+    /// that it is there. The seconds count from when the volume was asked. A file is asked for every time.
+    @Test func aFolderThatWasNotFoundIsNotAskedForAgainAtOnce() throws {
+        let folder = try TemporaryFolder()
+        try FileManager.default.createDirectory(at: folder.url.appendingPathComponent(nfd), withIntermediateDirectories: false)
+        _ = folder.file("\(nfd).txt", contents: Data("x".utf8))
+        let asked = OSAllocatedUnfairLock(initialState: [String]())
+        let seconds = OSAllocatedUnfairLock(initialState: UInt64(100))
+        let repository = FileSystemRepository(renameExclusively: { _, _ in 0 }, volume: { _, _ in .init(type: "smbfs") },
+                                              reach: { path in
+            // The first time the truth, and from then on that it is there.
+            let isFirst = asked.withLock { asked in
+                defer { asked.append(path) }
+                return !asked.contains(path)
+            }
+            return isFirst ? .notFound(isFolder: !path.hasSuffix(".txt")) : .found
+        }, uptime: { seconds.withLock { $0 * NSEC_PER_SEC } })
+        func cause(composing name: String) -> FileFailure.Cause? {
+            do {
+                try repository.rename(name.decomposedStringWithCanonicalMapping, in: folder.url, to: name)
+                return nil
+            } catch {
+                return error.cause
+            }
+        }
+        func timesAsked(_ name: String) -> Int {
+            asked.withLock { asked in asked.count { $0.hasSuffix("/" + name.decomposedStringWithCanonicalMapping) } }
+        }
+
+        #expect(cause(composing: nfc) == .nameOutOfReach)
+        seconds.withLock { $0 += 2 }
+        #expect(cause(composing: nfc) == .nameOutOfReach)
+        seconds.withLock { $0 += 7 }
+        #expect(cause(composing: nfc) == .nameOutOfReach)
+        #expect(timesAsked(nfc) == 1)
+        seconds.withLock { $0 += 2 }
+        #expect(cause(composing: nfc) == nil)
+        #expect(timesAsked(nfc) == 2)
+
+        #expect(cause(composing: "\(nfc).txt") == .nameOutOfReach)
+        #expect(cause(composing: "\(nfc).txt") == nil)
+        #expect(timesAsked("\(nfc).txt") == 2)
+    }
+
+    /// What is there is found whatever it is — a file nobody may read, a closed folder, a link to nothing, a pipe with
+    /// nobody at its other end — and what isn't there isn't.
+    @Test func whatIsThereIsFoundWhateverItIs() throws {
+        let folder = try TemporaryFolder()
+        let path = folder.url.path
+        _ = folder.file("locked.txt", contents: Data("x".utf8))
+        _ = folder.file("empty.txt")
+        #expect(chmod(path + "/locked.txt", 0) == 0)
+        #expect(mkdir(path + "/open", 0o700) == 0 && mkdir(path + "/closed", 0) == 0)
+        defer { chmod(path + "/closed", 0o700) }
+        #expect(symlink("nowhere", path + "/link") == 0)
+        #expect(mkfifo(path + "/pipe", 0o600) == 0)
+
+        for name in ["locked.txt", "empty.txt", "open", "closed", "link", "pipe"] {
+            #expect(FileSystemRepository.reach(path + "/" + name) == .found, "\(name)")
+        }
+        #expect(FileSystemRepository.reach(path + "/none") == .notFound(isFolder: false))
+        #expect(FileSystemRepository.reach(path + "/none/deeper") == .notFound(isFolder: false))
+        #expect(FileSystemRepository.reach(path + "/empty.txt/deeper") == .unreadable(ENOTDIR))
     }
 
     /// On a volume not known to keep the item, a rename that would name the item itself is not asked for: the item

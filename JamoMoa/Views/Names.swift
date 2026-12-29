@@ -134,8 +134,14 @@ extension FailureReason {
             String(localized: "Another item here already has this name. Rename or move one of them, then try again.")
         case .mayLoseItem:
             String(localized: "A rename on this volume could lose the file, so the name was left as it is. Rename it on the device the volume belongs to.")
+        case .nameOutOfReach:
+            String(localized: "It shows in its folder, but this Mac can't find it by this name. Another device seems to have stored the name decomposed. Rename it on that device or on Windows.")
         case .losesDownloadMark:
             String(localized: "The name was left as it was: macOS's check of this download couldn't be kept.")
+        case .losesForkOrAttribute:
+            String(localized: "It wasn't copied: this volume can't store a resource fork or an extended attribute that comes with the file.")
+        case .losesLink:
+            String(localized: "It wasn't copied: this volume can't store a symbolic link.")
         case .goesIntoItself:
             String(localized: "A folder can't be copied into itself.")
         case .hasNoContents:
@@ -174,6 +180,8 @@ extension WatchedFolderCoordinator.Activity.Kind {
             String(localized: "Compose failed: \(name) — \(reason.text)")
         case .copied(let count, let folderName):
             String(localized: "Copied \(count) item(s) into \(folderName)")
+        case .leftOutOfCopy(let count):
+            String(localized: "\(count) socket, pipe or device file(s) have nothing in them, and weren't copied.")
         case .copyFailed(let name, let reason):
             String(localized: "Copy failed: \(name) — \(reason.text)")
         }

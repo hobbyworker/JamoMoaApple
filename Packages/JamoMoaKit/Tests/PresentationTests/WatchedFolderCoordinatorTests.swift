@@ -669,6 +669,102 @@ struct WatchedFolderCoordinatorTests {
         #expect(events.activeCount == 1)
     }
 
+    /// The folder's volume is disconnected while the app runs: the folder says it can't be reached and lists nothing,
+    /// its access is given back, and it isn't opened again by itself — that would connect the server or the disk
+    /// image that was just let go. Once the volume is back the folder is opened again, as it is when the user asks.
+    @Test func aFolderWhoseVolumeWasDisconnectedIsOutOfReachUntilTheVolumeIsBack() async {
+        let fs = InMemoryFileSystem()
+        let root = "/watch/box"
+        fs.add(root, isDirectory: true)
+        fs.add("\(root)/a.txt")
+        let events = FakeFolderEventSource()
+        let bookmarks = FakeBookmarks()
+        let sut = makeSUT(fs: fs, events: events, bookmarks: bookmarks)
+
+        let id = sut.coordinator.addFolder(at: URL(fileURLWithPath: root))!
+        await settle(sut.coordinator, id)
+        #expect(sut.coordinator.status(of: id) == .watching)
+        #expect(sut.coordinator.latestPlans[id]?.items.count == 1)
+        let resolutions = bookmarks.mayAsk.count
+
+        events.fire(.rootGone)
+        await settle(sut.coordinator, id)
+
+        #expect(sut.coordinator.status(of: id) == .broken)
+        #expect(sut.coordinator.latestPlans[id] == nil)
+        #expect(!sut.coordinator.acceptsDrops(into: id) && !sut.coordinator.canRescan(id))
+        #expect(events.activeCount == 1)                    // the watch stays, to tell when the volume is back
+        #expect(sut.access.heldPaths.isEmpty)
+        #expect(bookmarks.mayAsk.count == resolutions)      // not opened again by itself
+        #expect(!sut.coordinator.hasLiveWatch)
+
+        // A change told meanwhile finds nothing to scan.
+        events.fire(.contentsChanged)
+        await settle(sut.coordinator, id)
+        #expect(sut.coordinator.status(of: id) == .broken)
+
+        // The volume is back: the folder is opened without asking, watched and listed.
+        events.fire(.rootBack)
+        await settle(sut.coordinator, id)
+        #expect(sut.coordinator.status(of: id) == .watching)
+        #expect(bookmarks.mayAsk.last == false)
+        #expect(sut.coordinator.latestPlans[id]?.items.count == 1)
+        #expect(events.activeCount == 1)
+        #expect(sut.access.heldPaths == [root])
+
+        // Gone again, and the user asks before it is told to be back.
+        events.fire(.rootGone)
+        await settle(sut.coordinator, id)
+        #expect(sut.coordinator.canReopen(id))
+        sut.coordinator.reopen(id)
+        await settle(sut.coordinator, id)
+        #expect(sut.coordinator.status(of: id) == .watching)
+        #expect(bookmarks.mayAsk.last == true)
+        #expect(events.activeCount == 1)
+        #expect(sut.access.heldPaths == [root])
+    }
+
+    /// The volume is told to be back, and the folder can't be opened on it — another disk came in its place.
+    @Test func aVolumeThatIsBackWithoutTheFolderLeavesItOutOfReach() async {
+        let fs = InMemoryFileSystem()
+        let root = "/watch/box"
+        fs.add(root, isDirectory: true)
+        let events = FakeFolderEventSource()
+        let bookmarks = FakeBookmarks()
+        let sut = makeSUT(fs: fs, events: events, bookmarks: bookmarks)
+        let id = sut.coordinator.addFolder(at: URL(fileURLWithPath: root))!
+        await settle(sut.coordinator, id)
+
+        events.fire(.rootGone)
+        await settle(sut.coordinator, id)
+        bookmarks.failsResolution = true
+        events.fire(.rootBack)
+        await settle(sut.coordinator, id)
+
+        #expect(sut.coordinator.status(of: id) == .broken)
+        #expect(sut.coordinator.canReopen(id))
+        #expect(sut.access.heldPaths.isEmpty)
+    }
+
+    /// A folder that is turned off has no watch; an event still on its way when it was turned off changes nothing.
+    @Test func aDisconnectedVolumeLeavesAFolderThatIsTurnedOffAsItIs() async {
+        let fs = InMemoryFileSystem()
+        let root = "/watch/box"
+        fs.add(root, isDirectory: true)
+        fs.add("\(root)/a.txt")
+        let events = FakeFolderEventSource()
+        let sut = makeSUT(fs: fs, events: events)
+        let id = sut.coordinator.addFolder(at: URL(fileURLWithPath: root))!
+        await settle(sut.coordinator, id)
+
+        sut.coordinator.setEnabled(false, for: id)
+        events.fireLate(.rootGone)
+        await settle(sut.coordinator, id)
+
+        #expect(sut.coordinator.status(of: id) == .paused)
+        #expect(sut.coordinator.latestPlans[id]?.items.count == 1)     // the last snapshot stays
+    }
+
     @Test func droppedItemsAreCopiedInAndReported() async {
         let fs = InMemoryFileSystem()
         let root = "/watch/box"
@@ -691,6 +787,28 @@ struct WatchedFolderCoordinatorTests {
         #expect(kinds.contains(.copied(count: 1, folderName: "box")))
         #expect(kinds.contains(.copyFailed(name: "locked.txt",
                                            reason: FailureReason(.fake(.fileWriteNoPermission)))))
+        // Nothing was passed over, and nothing says so.
+        #expect(kinds.count == 2)
+    }
+
+    /// Sockets, pipes and devices in a folder that was copied in aren't in the copy: how many is told, after the copy.
+    @Test func whatACopyPassedOverIsTold() async {
+        let fs = InMemoryFileSystem()
+        let root = "/watch/box"
+        fs.add(root, isDirectory: true)
+        fs.add("/drop/tools", isDirectory: true)
+        let copier = InMemoryCopier(fileSystem: fs)
+        copier.passedOver = 3
+        let sut = makeSUT(fs: fs, copier: copier)
+
+        let id = sut.coordinator.addFolder(at: URL(fileURLWithPath: root))!
+        await settle(sut.coordinator, id)
+        sut.coordinator.copyItems([URL(fileURLWithPath: "/drop/tools")], into: id)
+        await settle(sut.coordinator, id)
+
+        // Newest first: the line about what was left out is the one a collapsed feed shows.
+        let kinds = sut.coordinator.activity[id]?.map(\.kind) ?? []
+        #expect(kinds.prefix(2) == [.leftOutOfCopy(count: 3), .copied(count: 1, folderName: "box")])
     }
 
     /// Everything the window and the banner tell of a watched folder names things as Finder shows them; the log's full

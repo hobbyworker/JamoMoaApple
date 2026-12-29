@@ -75,7 +75,7 @@ struct CopyIntoFolderUseCaseTests {
     /// A source that can't be read isn't taken for a file and copied: it fails with what reading it said.
     @Test func aSourceThatCantBeReadIsNotCopied() {
         struct CopiesAnything: FileCopying {
-            func copyItem(at source: URL, to destination: URL) throws(FileFailure) {}
+            func copyItem(at source: URL, to destination: URL) throws(FileFailure) -> Int { 0 }
             func abandonCopies() {}
         }
         let fs = InMemoryFileSystem()
@@ -89,6 +89,26 @@ struct CopyIntoFolderUseCaseTests {
         #expect(outcome.copiedCount == 1)
         #expect(outcome.failures.map(\.name) == ["gone.txt"])
         #expect(outcome.failures.map(\.failure) == [FileFailure.fake(.fileNoSuchFile)])
+    }
+
+    /// What the copier passed over in the folders it copied is added up; a copy that failed adds nothing.
+    @Test func whatWasPassedOverIsCounted() {
+        let fs = InMemoryFileSystem()
+        fs.add("/box", isDirectory: true)
+        fs.add("/drop/one", isDirectory: true)
+        fs.add("/drop/two", isDirectory: true)
+        fs.add("/drop/three", isDirectory: true)
+        let copier = InMemoryCopier(fileSystem: fs)
+        copier.passedOver = 2
+        copier.failing = ["/drop/three"]
+
+        let outcome = CopyIntoFolderUseCase(fileSystem: fs, copier: copier)(
+            ["/drop/one", "/drop/two", "/drop/three"].map { URL(fileURLWithPath: $0) },
+            into: URL(fileURLWithPath: "/box"))
+
+        #expect(outcome.copiedCount == 2)
+        #expect(outcome.leftOut == 4)
+        #expect(outcome.failures.map(\.name) == ["three"])
     }
 
     /// The fake copier leaves a taken name alone, as the real one does.

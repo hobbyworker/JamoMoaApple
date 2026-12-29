@@ -251,6 +251,29 @@
         }
       }
     },
+    "%lld socket, pipe or device file(s) have nothing in them, and weren't copied." : {
+      "comment" : "A line in a watched folder's recent activity, after “Copied … into …”: how many sockets, pipes and device files were in the folders that were copied in. They have a name and no contents, so they weren't copied.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソケット・パイプ・デバイスファイル%lld個は中身がないため、コピーしませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소켓, 파이프, 장치 파일 %lld개는 담을 내용이 없어 복사하지 않았습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tệp socket, pipe hoặc thiết bị không có nội dung nên không được sao chép."
+          }
+        }
+      }
+    },
     "%lld to compose" : {
       "comment" : "ContentView status — count of decomposed items still to compose.",
       "localizations" : {
@@ -2708,6 +2731,75 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Phím tắt tách: %@"
+          }
+        }
+      }
+    },
+    "It shows in its folder, but this Mac can't find it by this name. Another device seems to have stored the name decomposed. Rename it on that device or on Windows." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダには表示されますが、このMacではこの名前で見つかりません。ほかの機器が名前を分解した形式で保存したようです。その機器かWindowsで名前を変更してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더에는 보이지만 이 Mac에서는 이 이름으로 찾을 수 없습니다. 다른 기기가 이름을 분해된 꼴로 저장한 것으로 보입니다. 그 기기나 윈도우에서 이름을 바꾸세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mục này có trong thư mục nhưng máy Mac này không tìm thấy nó theo tên này. Có vẻ thiết bị khác đã lưu tên ở dạng tách. Hãy đổi tên trên thiết bị đó hoặc trên Windows."
+          }
+        }
+      }
+    },
+    "It wasn't copied: this volume can't store a resource fork or an extended attribute that comes with the file." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーしませんでした。このボリュームには、ファイルに付属するリソースフォークや拡張属性を保存できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨에는 파일에 딸린 리소스 포크나 확장 속성을 저장할 수 없어 복사하지 않았습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không sao chép: ổ đĩa này không lưu được nhánh tài nguyên (resource fork) hoặc thuộc tính mở rộng đi kèm tệp."
+          }
+        }
+      }
+    },
+    "It wasn't copied: this volume can't store a symbolic link." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーしませんでした。このボリュームには、シンボリックリンクを保存できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨에는 심볼릭 링크를 저장할 수 없어 복사하지 않았습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không sao chép: ổ đĩa này không lưu được liên kết tượng trưng (symbolic link)."
           }
         }
       }
@@ -6039,24 +6131,24 @@
         }
       }
     },
-    "The app received no files. If you did choose some, Shortcuts couldn't hand them over — that happens with files on some volumes, exFAT and NFS among them. Convert those in the Manual Convert window or from the Finder's Services menu." : {
+    "The app received no files. If you did choose some, Shortcuts couldn't hand them over — that happens with a file whose name is already composed, a file in a folder whose name is composed, and files on some volumes, NFS among them. Convert those in the Manual Convert window or from the Finder's Services menu." : {
       "localizations" : {
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリがファイルを受け取れませんでした。ファイルを選んだのにこうなる場合は、ショートカットアプリがファイルを渡せなかったということです。exFATやNFSなど、一部のボリュームのファイルで起こります。そのようなファイルは、手動変換ウインドウかFinderのサービスメニューで変換してください。"
+            "value" : "アプリがファイルを受け取れませんでした。ファイルを選んだのにこうなる場合は、ショートカットアプリがファイルを渡せなかったということです。名前がすでに結合済みのファイル、名前が結合済みのフォルダの中のファイル、NFSなど一部のボリュームのファイルで起こります。そのようなファイルは、手動変換ウインドウかFinderのサービスメニューで変換してください。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱이 파일을 받지 못했습니다. 파일을 골랐는데도 이렇다면 단축어 앱이 넘기지 못한 것입니다 — exFAT · NFS 같은 일부 볼륨의 파일이 그렇습니다. 그런 파일은 직접 변환 창이나 Finder 서비스 메뉴에서 변환하세요."
+            "value" : "앱이 파일을 받지 못했습니다. 파일을 골랐는데도 이렇다면 단축어 앱이 넘기지 못한 것입니다 — 이름이 이미 합쳐진 파일, 이름이 합쳐진 폴더 안의 파일, NFS 같은 일부 볼륨의 파일이 그렇습니다. 그런 파일은 직접 변환 창이나 Finder 서비스 메뉴에서 변환하세요."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ứng dụng không nhận được tệp nào. Nếu bạn đã chọn tệp mà vẫn như vậy thì ứng dụng Phím tắt đã không chuyển được tệp — điều này xảy ra với tệp trên một số ổ đĩa, chẳng hạn exFAT và NFS. Hãy chuyển đổi những tệp đó trong cửa sổ Chuyển đổi thủ công hoặc từ menu Dịch vụ của Finder."
+            "value" : "Ứng dụng không nhận được tệp nào. Nếu bạn đã chọn tệp mà vẫn như vậy thì ứng dụng Phím tắt đã không chuyển được tệp — điều này xảy ra với tệp có tên đã ở dạng ghép, tệp nằm trong thư mục có tên ở dạng ghép, và tệp trên một số ổ đĩa, chẳng hạn NFS. Hãy chuyển đổi những tệp đó trong cửa sổ Chuyển đổi thủ công hoặc từ menu Dịch vụ của Finder."
           }
         }
       }

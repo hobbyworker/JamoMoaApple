@@ -591,16 +591,33 @@ struct NormalizationTable: View {
 /// the registered 250ms delay apply unchanged.
 private struct ExpandingLabel: NSViewRepresentable {
     let text: String
+    /// `text`, scalar for scalar. A label whose values equal the last ones isn't updated, and `String ==` takes a name
+    /// and its other form for equal: without this the field would go on holding — and telling whatever reads its
+    /// value — the form the name had when the row was made.
+    private let scalars: [Unicode.Scalar]
     /// Where the full text shows when the label is truncated.
     let popup: ExpansionPopupPanel
-    var truncation: NSLineBreakMode = .byTruncatingTail
-    var font: NSFont = .systemFont(ofSize: NSFont.systemFontSize)
-    var color: NSColor = .labelColor
-    var alignment: NSTextAlignment = .natural
+    var truncation: NSLineBreakMode
+    var font: NSFont
+    var color: NSColor
+    var alignment: NSTextAlignment
     /// Optional Finder-style abbreviation chain (longest first — see
     /// ``KindAbbreviation``): the label displays the longest variant that
     /// fits its current width and only ellipsizes inside the last one.
-    var variants: [String]? = nil
+    var variants: [String]?
+
+    init(text: String, popup: ExpansionPopupPanel, truncation: NSLineBreakMode = .byTruncatingTail,
+         font: NSFont = .systemFont(ofSize: NSFont.systemFontSize), color: NSColor = .labelColor,
+         alignment: NSTextAlignment = .natural, variants: [String]? = nil) {
+        self.text = text
+        scalars = Array(text.unicodeScalars)
+        self.popup = popup
+        self.truncation = truncation
+        self.font = font
+        self.color = color
+        self.alignment = alignment
+        self.variants = variants
+    }
 
     func makeNSView(context: Context) -> ExpansionTextField {
         let label = ExpansionTextField(labelWithString: text)
@@ -681,7 +698,9 @@ private struct ExpandingLabel: NSViewRepresentable {
             let chosen = variantChain.first {
                 ($0 as NSString).size(withAttributes: attributes).width <= available
             } ?? variantChain[variantChain.count - 1]
-            if stringValue != chosen {
+            // By scalars: `String !=` is canonical equivalence, and a name that was just composed or decomposed
+            // would count as the one already shown — what reads the field's value would go on getting the old form.
+            if !stringValue.unicodeScalars.elementsEqual(chosen.unicodeScalars) {
                 stringValue = chosen
             }
         }

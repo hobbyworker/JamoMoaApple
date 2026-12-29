@@ -160,7 +160,7 @@ extension AppContainer {
                                                                            newID: newID))
         let lists = ItemLists(store: preferences)
         let system: AppSystem = testRun == nil
-            ? MacAppSystem(appURL: Bundle.main.bundleURL, settings: settings)
+            ? MacAppSystem(appURL: Bundle.main.bundleURL, settings: settings, sleep: sleep)
             : TestRunAppSystem(appURL: Bundle.main.bundleURL, settings: settings)
         // A pane from outside the repository keeps its values in the app's settings, under the keys its provider
         // lists — the data layer opens those and never the app's own.

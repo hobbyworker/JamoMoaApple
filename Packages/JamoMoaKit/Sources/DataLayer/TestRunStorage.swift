@@ -57,7 +57,7 @@ public final class TestRunAppSystem: AppSystem {
 
     /// - Parameter settings: the tests' own.
     public init(appURL: URL, settings: SettingsDomain) {
-        app = MacAppSystem(appURL: appURL, settings: settings)
+        app = MacAppSystem(appURL: appURL, settings: settings, sleep: { _ in })
     }
 
     public func setLaunchesAtLogin(_ on: Bool) {

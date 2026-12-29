@@ -277,4 +277,143 @@ struct ZipArchiveWriterTests {
         #expect(try Data(contentsOf: old) == Data("old".utf8))
         #expect(try contents(of: folder.url) == ["a.txt", "a.zip"])
     }
+
+    // MARK: - Where a moved file keeps a mark
+
+    /// One that makes its archives in their place, as on an exFAT disk.
+    private let inPlace = ZipArchiveWriter(timeZone: .gmt, isMadeInPlace: { _ in true })
+
+    /// A new archive is in its place from the start, and nothing else is ever beside it.
+    @Test func anArchiveMadeInItsPlaceIsWrittenThere() throws {
+        let folder = try TemporaryFolder()
+        let place = try TemporaryFolder()
+        let source = folder.file("a.txt", contents: Data(repeating: 65, count: 3_000_000))
+
+        var isThere = true
+        try inPlace.write([ArchiveEntry(path: "a.txt", source: source, isDirectory: false)],
+                          to: place.url.appendingPathComponent(nfd("회의.zip"))) { _ in
+            isThere = isThere && (try? contents(of: place.url)) == ["회의.zip"]
+        }
+
+        #expect(isThere)
+        #expect(try contents(of: place.url).count == 1)
+        #expect(try run("/usr/bin/unzip", "-tqq", place.url.appendingPathComponent("회의.zip").path) == 0)
+    }
+
+    /// One that replaces a file leaves it alone until the archive is whole — and is a new file then, not a moved one.
+    @Test func anArchiveMadeInItsPlaceReplacesWhatWasThereOnceItIsWhole() throws {
+        let folder = try TemporaryFolder()
+        let place = try TemporaryFolder()
+        let source = folder.file("a.txt", contents: Data(repeating: 65, count: 3_000_000))
+        let old = place.file(nfd("회의.zip"), contents: Data("old".utf8))
+
+        var wasLeftAlone = true
+        try inPlace.write([ArchiveEntry(path: "a.txt", source: source, isDirectory: false)], to: old) { _ in
+            wasLeftAlone = wasLeftAlone && (try? Data(contentsOf: old)) == Data("old".utf8)
+        }
+
+        #expect(wasLeftAlone)
+        #expect(try contents(of: place.url) == ["회의.zip"])
+        #expect(try run("/usr/bin/unzip", "-tqq", place.url.appendingPathComponent("회의.zip").path) == 0)
+    }
+
+    /// Neither a failure, a cancel nor a quit leaves half an archive in its place, or takes away what was there.
+    @Test(arguments: [false, true])
+    func anArchiveMadeInItsPlaceLeavesNoHalf(replaces: Bool) async throws {
+        let folder = try TemporaryFolder()
+        let place = try TemporaryFolder()
+        let source = folder.file("a.txt", contents: Data(repeating: 65, count: 3_000_000))
+        let gone = folder.url.appendingPathComponent("gone.txt")
+        let zip = place.url.appendingPathComponent("a.zip")
+        if replaces { _ = place.file("a.zip", contents: Data("old".utf8)) }
+        let entries = [ArchiveEntry(path: "a.txt", source: source, isDirectory: false)]
+        func expectNothingChanged() throws {
+            #expect(try contents(of: place.url) == (replaces ? ["a.zip"] : []))
+            if replaces { #expect(try Data(contentsOf: zip) == Data("old".utf8)) }
+        }
+
+        #expect(throws: ArchiveFailure.self) {
+            try inPlace.write(entries + [ArchiveEntry(path: "gone.txt", source: gone, isDirectory: false)],
+                              to: zip) { _ in }
+        }
+        try expectNothingChanged()
+
+        // Read whole and then gone: the failure comes with half of the archive written.
+        let second = folder.file("b.txt", contents: Data("b".utf8))
+        #expect(throws: ArchiveFailure.self) {
+            try inPlace.write(entries + [ArchiveEntry(path: "b.txt", source: second, isDirectory: false)],
+                              to: zip) { _ in try? FileManager.default.removeItem(at: second) }
+        }
+        try expectNothingChanged()
+
+        let cancelled = inPlace
+        let failure = await Task { () -> ArchiveFailure? in
+            do throws(ArchiveFailure) {
+                try cancelled.write(entries, to: zip) { _ in withUnsafeCurrentTask { $0?.cancel() } }
+                return nil
+            } catch {
+                return error
+            }
+        }.value
+        #expect(failure == .cancelled)
+        try expectNothingChanged()
+
+        let abandoned = ZipArchiveWriter(timeZone: .gmt, isMadeInPlace: { _ in true })
+        #expect(throws: ArchiveFailure.self) {
+            try abandoned.write(entries, to: zip) { _ in
+                Thread.detachNewThread { abandoned.abandonArchives() }
+                Thread.sleep(forTimeInterval: 0.2)
+            }
+        }
+        try expectNothingChanged()
+    }
+
+    /// The disks a moved file keeps its mark on, and an archive on one: a new one, and one that replaces it. Each is
+    /// marked as a download when one is in it, and only then, and the disk has its name composed. A disk image,
+    /// attached where the Finder doesn't show it.
+    @Test(arguments: ["ExFAT", "MS-DOS FAT32"])
+    func anArchiveOnADiskWhereMovedFilesKeepTheirMark(format: String) throws {
+        let scratch = try TemporaryFolder()
+        #expect(!DownloadMark.staysOnMovedItems(inFolderOf: scratch.url.appendingPathComponent("a.zip")))
+        let image = scratch.url.appendingPathComponent("volume.dmg")
+        let mount = scratch.url.appendingPathComponent("mount", isDirectory: true)
+        try #require(try run("/usr/bin/hdiutil", "create", "-size", "40m", "-fs", format, "-volname", "JMKITTESTS",
+                             image.path) == 0)
+        try #require(try run("/usr/bin/hdiutil", "attach", "-nobrowse", "-mountpoint", mount.path, image.path) == 0)
+        var isAttached = true
+        defer { if isAttached { _ = try? run("/usr/bin/hdiutil", "detach", "-force", mount.path) } }
+        let zip = mount.appendingPathComponent(nfd("회의.zip"))
+        #expect(DownloadMark.staysOnMovedItems(inFolderOf: zip))
+
+        for (text, isDownload) in [("하나", true), ("둘", false), ("셋", true)] {
+            let source = scratch.file("a.txt", contents: Data(text.utf8))
+            if isDownload {
+                let mark = Array("0083;66000000;Safari;8B0E3E9C-6C2F-4D55-9E0B-3A4C1C0F7A11".utf8)
+                #expect(setxattr(source.path, "com.apple.quarantine", mark, mark.count, 0, 0) == 0)
+            }
+            try writer.write([ArchiveEntry(path: "a.txt", source: source, isDirectory: false)], to: zip) { _ in }
+
+            let names = try FileSystemRepository().rawEntries(inDirectory: mount).map(\.rawName)
+                .filter { !$0.hasPrefix(".") }
+            #expect(names.count == 1)
+            #expect((getxattr(zip.path, "com.apple.quarantine", nil, 0, 0, 0) > 0) == isDownload)
+            let out = scratch.url.appendingPathComponent(text, isDirectory: true)
+            #expect(try run("/usr/bin/ditto", "-x", "-k", zip.path, out.path) == 0)
+            #expect(try Data(contentsOf: out.appendingPathComponent("a.txt")) == Data(text.utf8))
+        }
+
+        // What another app made under the composed name is replaced in its place too, not moved over.
+        let finished = scratch.file("finished", contents: Data("finished".utf8))
+        let made = open(mount.path + "/" + "문서.zip".precomposedStringWithCanonicalMapping, O_CREAT | O_WRONLY, 0o644)
+        #expect(made >= 0 && close(made) == 0)
+        #expect(writer.copy(finished.path, over: mount.path + "/" + nfd("문서.zip")))
+        #expect(try Data(contentsOf: mount.appendingPathComponent(nfd("문서.zip"))) == Data("finished".utf8))
+
+        // The image is the disk byte for byte, and both formats keep names in UTF-16.
+        try #require(try run("/usr/bin/hdiutil", "detach", mount.path) == 0)
+        isAttached = false
+        let disk = try Data(contentsOf: image)
+        #expect(try disk.range(of: #require("회의".data(using: .utf16LittleEndian))) != nil)
+        #expect(try disk.range(of: #require(nfd("회의").data(using: .utf16LittleEndian))) == nil)
+    }
 }

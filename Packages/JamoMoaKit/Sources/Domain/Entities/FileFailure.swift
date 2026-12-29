@@ -11,9 +11,18 @@ public nonisolated struct FileFailure: Error, Sendable, Equatable {
         /// A rename that wasn't tried because the volume might have lost the item over it: the item is as it was, and
         /// its name can be changed elsewhere.
         case mayLoseItem
+        /// The folder lists the item, and the volume doesn't find it under the name: the volume is asked for every name
+        /// composed, and another device stored this one decomposed. Its name can be changed elsewhere.
+        case nameOutOfReach
         /// A rename that was made and taken back, or not made, because the mark that has macOS check a download couldn't
         /// be kept. Trying again comes to the same, unless the way to the item gets shorter.
         case losesDownloadMark
+        /// A copy that wasn't made because the volume can't keep something the file comes with: a resource fork or an
+        /// extended attribute. Nothing of the copy is left.
+        case losesForkOrAttribute
+        /// A copy that wasn't made because the volume can't store a symbolic link: the item, or one in the folder.
+        /// Nothing of the copy is left.
+        case losesLink
         /// A folder that was to go into itself, or into a folder in it.
         case goesIntoItself
         /// A socket, a pipe or a device: there is nothing in it to take.
@@ -65,6 +74,11 @@ public nonisolated struct FileFailure: Error, Sendable, Equatable {
     /// A socket, a pipe or a device that was to go into an archive, with nothing else: it has no contents to put there.
     static let hasNoContents = FileFailure(domain: NSPOSIXErrorDomain, code: Int(POSIXError.ENOTSUP.rawValue),
                                            systemText: "", cause: .hasNoContents)
+
+    /// A folder whose volume was disconnected under it: nothing leads to it until the server or the disk is connected
+    /// again. What the system answers once the device is gone.
+    public static let volumeGone = FileFailure(domain: NSPOSIXErrorDomain, code: Int(POSIXError.ENXIO.rawValue),
+                                               systemText: "", cause: .unreachable)
 
     /// The same failure: the same error domain, code and cause.
     public static func == (lhs: FileFailure, rhs: FileFailure) -> Bool {

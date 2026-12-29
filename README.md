@@ -95,9 +95,10 @@ that wasn't measured JamoMoa doesn't change the form of any name, and the window
 rename the file on the device the volume belongs to, or move the file to the Mac's own disk, compose its name and put it
 back. A volume that keeps the two forms as two different names is treated just like an NFS share.
 
-**Shortcuts and some volumes.** The Shortcuts app can't hand a file on some volumes over to an app — on macOS 27.2
-that was so for files on exFAT and NFS. The action then says it received no files. Convert those in the Manual
-Convert window or from the Finder's Services menu.
+**Files Shortcuts can't hand over.** The Shortcuts app can't hand some files over to an app — on macOS 27.3 that was so
+for a file whose name is already composed, a file in a folder whose name is composed, and files on NFS; on 27.2, for
+files on exFAT too. The action then says it received no files. Convert those in the Manual Convert window or from the
+Finder's Services menu.
 
 **What isn't guaranteed.** There is one place the promises above don't reach. When names on such a volume are in front
 of you, the app says so there too, behind **Details**.

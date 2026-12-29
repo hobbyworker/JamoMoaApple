@@ -63,6 +63,8 @@ public final class WatchedFolderCoordinator {
             case composed(oldName: String, newName: String)
             case composeFailed(name: String, reason: FailureReason)
             case copied(count: Int, folderName: String)
+            /// Sockets, pipes and devices in what was copied, passed over: they have no contents.
+            case leftOutOfCopy(count: Int)
             case copyFailed(name: String, reason: FailureReason)
         }
 
@@ -442,6 +444,9 @@ public final class WatchedFolderCoordinator {
             if outcome.copiedCount > 0 {
                 kinds.append(.copied(count: outcome.copiedCount, folderName: folderName))
             }
+            if outcome.leftOut > 0 {
+                kinds.append(.leftOutOfCopy(count: outcome.leftOut))
+            }
             for failure in outcome.failures {
                 kinds.append(.copyFailed(name: ShownName.of(failure.name), reason: FailureReason(failure.failure)))
             }
@@ -502,9 +507,18 @@ public final class WatchedFolderCoordinator {
             startObservation(for: folder.id, url: opened.url)
             requestScan(folder.id, askedFor: true)
         case .failure(let error):
-            brokenFolderIDs.insert(folder.id)
-            developerLog? { [.watchedFolderUnavailable(path: folder.lastKnownPath, reason: FailureReason(error))] }
+            markOutOfReach(folder, error)
         }
+    }
+
+    /// The folder can't be reached. What was found in it isn't known to be there now, so its rows go: the window
+    /// says it can't be reached and offers to try again.
+    private func markOutOfReach(_ folder: WatchedFolder, _ error: FileFailure) {
+        latestPlans.removeValue(forKey: folder.id)
+        lastPasses.removeValue(forKey: folder.id)
+        volumeForms[folder.id] = nil
+        brokenFolderIDs.insert(folder.id)
+        developerLog? { [.watchedFolderUnavailable(path: folder.lastKnownPath, reason: FailureReason(error))] }
     }
 
     private func startObservation(for id: UUID, url: URL) {
@@ -529,8 +543,8 @@ public final class WatchedFolderCoordinator {
         switch event {
         case .contentsChanged:
             requestScan(id, askedFor: false)
-        case .rootMoved:
-            // The folder itself moved — the current watch path is stale.
+        case .rootMoved, .rootBack:
+            // The folder itself moved — the current watch path is stale — or its volume is connected again.
             // Re-resolving the bookmark tracks the move; failing that, broken.
             // An event can still be on its way when the folder is turned off.
             guard let folder = list.first(where: { $0.id == id }), folder.isEnabled else { return }
@@ -539,6 +553,15 @@ public final class WatchedFolderCoordinator {
             endAccess(id)
             resolvedURLs.removeValue(forKey: id)
             activate(folder)
+        case .rootGone:
+            // The folder's volume was disconnected. Opening the folder again would connect the server or the disk
+            // image that was just let go, so it isn't tried here: the folder is out of reach until its volume is
+            // back, which the watch — kept for that — tells, or until the user asks.
+            guard let folder = list.first(where: { $0.id == id }), folder.isEnabled else { return }
+            stopOpening(id)
+            endAccess(id)
+            resolvedURLs.removeValue(forKey: id)
+            markOutOfReach(folder, .volumeGone)
         }
     }
 

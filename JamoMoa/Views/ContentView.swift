@@ -136,9 +136,7 @@ struct ContentView: View {
     private var content: some View {
         switch viewModel.phase {
         case .idle:
-            DropZoneView(isTargeted: viewModel.isDropTargeted) {
-                isImporterPresented = true
-            }
+            DropZoneView(isTargeted: viewModel.isDropTargeted, onOpen: askForFiles)
 
         case .loading:
             ProgressView("Loading…")
@@ -227,13 +225,22 @@ struct ContentView: View {
                 ProgressView()
                     .controlSize(.small)
             }
-            Text(statusText(for: plan))
-                .font(.callout)
-                .foregroundStyle(.secondary)
+            TwoLineText {
+                Text(statusText(for: plan))
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
         }
         // Wraps onto a second line before the buttons do — not a third: three lines are as tall as the folded bar,
         // which keeps the counts readable.
-        .frame(minWidth: 96, idealWidth: 96, maxWidth: .infinity, alignment: .leading)
+        .frame(minWidth: 96, maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Shows the open panel. Asked for while another sheet is up — as VoiceOver can — it is never shown and stays asked
+    /// for, and the button would do nothing from then on: it is asked for anew each time.
+    private func askForFiles() {
+        isImporterPresented = false
+        DispatchQueue.main.async { isImporterPresented = true }
     }
 
     /// What is done with the list, whatever the names are like.
@@ -241,7 +248,7 @@ struct ContentView: View {
     private var listButtons: some View {
         Button("Remove All") { viewModel.removeAll() }
             .disabled(viewModel.isBusy)
-        Button("Open…") { isImporterPresented = true }
+        Button("Open…", action: askForFiles)
             .disabled(viewModel.isBusy)
         // A picture, not a word: the bar's words are about the names on disk,
         // which this leaves alone.
@@ -310,6 +317,39 @@ struct ContentView: View {
             parts.append(String(localized: "\(plan.failedCount) failed"))
         }
         return parts.joined(separator: " · ")
+    }
+}
+
+/// A text that asks for as little width as keeps it to two lines, however long its words are — a plain `Text` asks for
+/// the width of one line, and a fixed width suits only some languages and counts. Given a width, it is the text as ever.
+private struct TwoLineText: Layout {
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let text = subviews.first else { return .zero }
+        guard proposal.width == nil else { return text.sizeThatFits(proposal) }
+        let width = Self.narrowestWidth(of: text)
+        return CGSize(width: width, height: text.sizeThatFits(ProposedViewSize(width: width, height: nil)).height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        subviews.first?.place(at: bounds.origin,
+                              proposal: ProposedViewSize(width: proposal.width ?? bounds.width, height: proposal.height))
+    }
+
+    /// Found by halving: the text only gets shorter as it gets wider.
+    private static func narrowestWidth(of text: LayoutSubview) -> CGFloat {
+        let oneLine = text.sizeThatFits(.unspecified)
+        var tooNarrow: CGFloat = 0
+        var enough = oneLine.width.rounded(.up)
+        while enough - tooNarrow > 1 {
+            let middle = ((tooNarrow + enough) / 2).rounded()
+            // Two lines are twice the height, give or take the rounding; three are a whole line more.
+            if text.sizeThatFits(ProposedViewSize(width: middle, height: nil)).height < oneLine.height * 2.5 {
+                enough = middle
+            } else {
+                tooNarrow = middle
+            }
+        }
+        return enough
     }
 }
 

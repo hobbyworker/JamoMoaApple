@@ -42,6 +42,22 @@ nonisolated enum SystemPath {
         return type == "apfs" || FileSystemRepository.nameKeeping(volumeType: type) != .asWritten
     }
 
+    /// What `read` finds at `path`: under the path as it is spelled, or — where that finds nothing — under its
+    /// decomposed spelling, on a volume that finds a name under either.
+    ///
+    /// A share hands its names back decomposed, and for a while after one of its folders was listed the system
+    /// answers for a name in it from that list: an item that is there isn't found under the composed spelling.
+    static func underEitherSpelling<Found>(_ path: String,
+                                           takesEitherSpelling: (String) -> Bool = takesEitherSpelling(at:),
+                                           read: (String) -> Found?) -> Found? {
+        if let found = read(path) { return found }
+        let decomposed = NameForm.decomposed(path)
+        guard !decomposed.unicodeScalars.elementsEqual(path.unicodeScalars), takesEitherSpelling(decomposed) else {
+            return nil
+        }
+        return read(decomposed)
+    }
+
     private static func exactURL(_ path: String) -> URL {
         path.withCString { URL(fileURLWithFileSystemRepresentation: $0, isDirectory: false, relativeTo: nil) }
     }

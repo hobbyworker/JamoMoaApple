@@ -6,8 +6,9 @@ import Foundation
 public nonisolated struct FailureReason: Sendable, Equatable {
     /// What stood in the way — the Domain's ``FileFailure/Cause``, case for case.
     public enum Cause: Sendable, Equatable, CaseIterable {
-        case nameIsTaken, mayLoseItem, losesDownloadMark, goesIntoItself, hasNoContents, notAllowed, volumeIsReadOnly,
-             notFound, noSpace, nameTooLong, tooLarge, inUse, unreachable, deviceError
+        case nameIsTaken, mayLoseItem, nameOutOfReach, losesDownloadMark, losesForkOrAttribute, losesLink,
+             goesIntoItself, hasNoContents, notAllowed, volumeIsReadOnly, notFound, noSpace, nameTooLong, tooLarge, inUse, unreachable,
+             deviceError
     }
 
     public let cause: Cause?
@@ -22,7 +23,10 @@ public nonisolated struct FailureReason: Sendable, Equatable {
             switch cause {
             case .nameIsTaken:       .nameIsTaken
             case .mayLoseItem:       .mayLoseItem
+            case .nameOutOfReach:    .nameOutOfReach
             case .losesDownloadMark: .losesDownloadMark
+            case .losesForkOrAttribute: .losesForkOrAttribute
+            case .losesLink:         .losesLink
             case .goesIntoItself:    .goesIntoItself
             case .hasNoContents:     .hasNoContents
             case .notAllowed:        .notAllowed

@@ -11,7 +11,8 @@ public nonisolated struct FileManagerCopier: FileCopying {
 
     public init() {}
 
-    public func copyItem(at source: URL, to destination: URL) throws(FileFailure) {
+    @discardableResult
+    public func copyItem(at source: URL, to destination: URL) throws(FileFailure) -> Int {
         // Not a copy of this one's making: nothing of it is taken away.
         guard !UnfinishedItems.exists(destination) else { throw FileFailure(posixCode: EEXIST) }
         guard copies.begin(destination) else { throw FileFailure(posixCode: ECANCELED) }
@@ -24,22 +25,51 @@ public nonisolated struct FileManagerCopier: FileCopying {
             }
             throw failure
         }
+        return copy.passedOver
     }
 
     public func abandonCopies() {
         copies.end()
     }
+
+    /// What of an item a copy failed over.
+    enum Part {
+        case file
+        /// An extended attribute or a resource fork the item comes with.
+        case attribute
+        /// A symbolic link, which is all there is of the item.
+        case link
+    }
+
+    /// An item's failure. A volume that won't take something the item comes with says so in codes of its own —
+    /// "invalid argument" for a resource fork on an exFAT disk or a server without named streams — and one that knows
+    /// no links that it isn't supported. Each is one cause, unless the code tells another the app knows: no space, no
+    /// access.
+    static func failure(_ code: Int32, over part: Part) -> FileFailure {
+        let failure = FileFailure(posixCode: code)
+        guard failure.cause == nil else { return failure }
+        return switch part {
+        case .file:      failure
+        case .attribute: failure.comingTo(.losesForkOrAttribute)
+        case .link:      failure.comingTo(.losesLink)
+        }
+    }
 }
 
-/// One item being copied. `FileManager` goes through a folder and makes the folders and the links in it; the files go
-/// through `copyfile`, which can be stopped in the middle of one. `FileManager` can't: it writes a large file to its end,
-/// and a network volume doesn't let go of a file that is still being written, nor of the folder it is in.
+/// One item being copied. `FileManager` goes through a folder and makes the folders in it; the files and the links go
+/// through `copyfile`. That can be stopped in the middle of a file, where `FileManager` writes a large one to its end —
+/// and a network volume doesn't let go of a file that is still being written, nor of the folder it is in. And it tells
+/// when a volume can't store a link (WebDAV), which `FileManager` leaves out without a word.
 private nonisolated final class CopyUnderWay: NSObject, FileManagerDelegate {
     private let copies: UnfinishedItems
     /// What was begun with, a folder before what is in it — the paths, as the system takes them.
     private var begun: [(source: String, copy: String)] = []
     /// Why a file couldn't be copied; nothing more is copied then.
     private var failureCode: Int32?
+    /// What of it that was over.
+    private var failedOver = FileManagerCopier.Part.file
+    /// How many sockets, pipes and devices in the folder were passed over.
+    private(set) var passedOver = 0
     /// Whether `copyfile` tells, on the volume copied to, that what it wrote couldn't be stored.
     private var isToldOfLosses = true
     /// The length of the file being copied.
@@ -65,7 +95,7 @@ private nonisolated final class CopyUnderWay: NSObject, FileManagerDelegate {
         } catch {
             return FileFailure(systemError: error)
         }
-        if let failureCode { return FileFailure(posixCode: failureCode) }
+        if let failureCode { return FileManagerCopier.failure(failureCode, over: failedOver) }
         if copies.hasEnded { return FileFailure(posixCode: ECANCELED) }
         putDatesBack()
         return nil
@@ -75,10 +105,10 @@ private nonisolated final class CopyUnderWay: NSObject, FileManagerDelegate {
         guard failureCode == nil, !copies.hasEnded else { return false }
         switch Self.status(of: source).map({ $0.st_mode & S_IFMT }) {
         case S_IFSOCK, S_IFIFO, S_IFCHR, S_IFBLK:
-            // Nothing in it to copy. In a folder it is passed over, as it is in an archive.
-            if begun.isEmpty { failureCode = ENOTSUP }
+            // Nothing in it to copy. In a folder it is passed over, as it is in an archive, and counted.
+            if begun.isEmpty { failureCode = ENOTSUP } else { passedOver += 1 }
             return false
-        case S_IFREG:
+        case S_IFREG, S_IFLNK:
             begun.append((source, copy))
             failureCode = copyFile(source, to: copy)
             return false
@@ -88,11 +118,14 @@ private nonisolated final class CopyUnderWay: NSObject, FileManagerDelegate {
         }
     }
 
-    /// Copies one file with everything it has, as `FileManager` does. Returns the failed call's `errno`.
+    /// Copies one file, or a link itself, with everything it has, as `FileManager` does. Returns the failed call's
+    /// `errno`.
     private func copyFile(_ source: String, to destination: String) -> Int32? {
         guard let state = copyfile_state_alloc() else { return ENOMEM }
         defer { copyfile_state_free(state) }
-        length = Self.status(of: source)?.st_size ?? 0
+        let info = Self.status(of: source)
+        length = info?.st_size ?? 0
+        failedOver = info.map { $0.st_mode & S_IFMT } == S_IFLNK ? .link : .file
         let answer: copyfile_callback_t = { what, stage, state, _, _, context in
             let code = errno
             guard let state, let context else { return COPYFILE_QUIT }
@@ -101,6 +134,7 @@ private nonisolated final class CopyUnderWay: NSObject, FileManagerDelegate {
                 // Going on would try the same write again, for ever. Stopped here, the call itself may say no more than
                 // that it was stopped.
                 if code != 0 { copy.failureCode = code }
+                if what == COPYFILE_COPY_XATTR { copy.failedOver = .attribute }
                 return COPYFILE_QUIT
             }
             if what == COPYFILE_COPY_DATA, stage == COPYFILE_PROGRESS, let loss = copy.loss(in: state) {
@@ -127,13 +161,13 @@ private nonisolated final class CopyUnderWay: NSObject, FileManagerDelegate {
         return WrittenFile.store(descriptor)
     }
 
-    /// Gives the copied files and folders the dates of what they are copies of, where they didn't keep them: macOS 14
-    /// puts the moment of the copy in their place on an exFAT disk. What is in a folder comes before the folder, whose
-    /// own date it changes. A volume that keeps no date of creation keeps what `copyfile` could give it.
+    /// Gives the copies the dates of what they are copies of, where they didn't keep them: macOS 14 puts the moment of the
+    /// copy in their place on an exFAT disk. What is in a folder comes before the folder, whose own date it changes. A
+    /// volume that keeps no date of creation keeps what `copyfile` could give it.
     private func putDatesBack() {
         for (source, copy) in begun.reversed() {
             guard let original = Self.status(of: source), let copied = Self.status(of: copy),
-                  copied.st_mode & S_IFMT != S_IFLNK, copied.st_birthtimespec.tv_sec != 0,
+                  copied.st_birthtimespec.tv_sec != 0,
                   Self.isApart(original.st_mtimespec, copied.st_mtimespec)
                       || Self.isApart(original.st_birthtimespec, copied.st_birthtimespec) else { continue }
             var wanted = attrlist()

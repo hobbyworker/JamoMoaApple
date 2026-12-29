@@ -12,6 +12,12 @@ public nonisolated enum FolderEvent: Sendable, Equatable {
     /// is stale and the watch must be re-anchored (e.g. by re-resolving the
     /// folder's bookmark, which tracks moves).
     case rootMoved
+    /// The watched directory's volume was disconnected under it — a server let go, a disk ejected. Nothing leads to
+    /// the directory now. Opening it again would connect what was just let go; the watch goes on, to tell
+    /// ``rootBack``.
+    case rootGone
+    /// The watched directory is there again after ``rootGone``: its volume was connected again, in the same place.
+    case rootBack
 }
 
 /// Cancellation token for one active watch. `cancel()` is idempotent.

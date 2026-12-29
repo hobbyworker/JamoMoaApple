@@ -10,15 +10,18 @@ public nonisolated struct ResourceValuesMetadataReader: FileMetadataReading {
         let keys: Set<URLResourceKey> = [
             .fileSizeKey, .contentModificationDateKey, .creationDateKey, .addedToDirectoryDateKey,
         ]
-        let item = SystemPath.url(of: SystemPath.reaching(url.path))
-        guard let values = try? item.resourceValues(forKeys: keys) else { return nil }
-        return FileMetadata(
-            // Asked apart: the system tells an item's kind by its whole path, and has none for one that is too long.
-            kind: try? item.resourceValues(forKeys: [.localizedTypeDescriptionKey]).localizedTypeDescription,
-            size: values.fileSize,
-            modified: values.contentModificationDate,
-            created: values.creationDate,
-            added: values.addedToDirectoryDate
-        )
+        return SystemPath.underEitherSpelling(url.path) { path in
+            let item = SystemPath.url(of: SystemPath.reaching(path))
+            guard let values = try? item.resourceValues(forKeys: keys) else { return nil }
+            return FileMetadata(
+                // Asked apart: the system tells an item's kind by its whole path, and has none for one that is too
+                // long.
+                kind: try? item.resourceValues(forKeys: [.localizedTypeDescriptionKey]).localizedTypeDescription,
+                size: values.fileSize,
+                modified: values.contentModificationDate,
+                created: values.creationDate,
+                added: values.addedToDirectoryDate
+            )
+        }
     }
 }
