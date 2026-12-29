@@ -1,0 +1,25 @@
+{
+  "about": "Where this app's layers are, for check_layers.py. What each layer may import and call is architecture-rules.json; where a rule does not hold here is architecture-exceptions.json.",
+  "kit": "Packages/JamoMoaKit/Sources",
+  "app": "JamoMoa",
+  "modules": {
+    "domain": "Domain",
+    "data": "DataLayer",
+    "presentation": "Presentation"
+  },
+  "ports": "Repositories",
+  "compositionRoot": "App/CompositionRoot.swift",
+  "main": "App/JamoMoaApp.swift",
+  "screens": "Views",
+  "shell": "App",
+  "extraImports": {
+    "screens": [
+      {
+        "module": "KeyboardShortcuts",
+        "exception": "A8",
+        "names": "\\bKeyboardShortcuts\\.\\w+",
+        "only": "KeyboardShortcuts\\.(Recorder|Shortcut)"
+      }
+    ]
+  }
+}

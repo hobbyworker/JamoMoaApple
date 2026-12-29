@@ -1,0 +1,49 @@
+// The `JamoMoa` target. Names, identifiers and the team come from Signing.xcconfig (BRAND_*), which the project reads
+// as its base configuration. APP_ROOT is empty here; a project elsewhere that builds these sources sets it to this
+// folder, and may include this file and change what its own build needs.
+
+// The app icon: a build that has one names it with BRAND_APP_ICON in its target settings. Without it, the system's
+// default icon.
+ASSETCATALOG_COMPILER_APPICON_NAME = $(BRAND_APP_ICON)
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+CODE_SIGN_ENTITLEMENTS = $(APP_ROOT)JamoMoa.entitlements
+CODE_SIGN_STYLE = Automatic
+COMBINE_HIDPI_IMAGES = YES
+DEAD_CODE_STRIPPING = YES
+// The App Sandbox. Files are reached only through what the user drops, picks in an open panel, or a watched folder's
+// security-scoped bookmark. No outgoing connections: the app makes no network requests.
+ENABLE_APP_SANDBOX = YES
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_OUTGOING_NETWORK_CONNECTIONS = NO
+ENABLE_PREVIEWS = YES
+ENABLE_USER_SELECTED_FILES = readwrite
+GENERATE_INFOPLIST_FILE = YES
+// Keys Xcode can't generate: the Finder services, the site the app links to.
+INFOPLIST_FILE = $(APP_ROOT)JamoMoa-Info.plist
+INFOPLIST_KEY_CFBundleDisplayName = $(BRAND_NAME)
+INFOPLIST_KEY_LSApplicationCategoryType = public.app-category.utilities
+// Starts as an ordinary app: Launch Services brings a launched app to the front only when it isn't a menu bar app at
+// launch. The app delegate then applies the kept Dock choice, which is on until the user turns it off.
+INFOPLIST_KEY_LSUIElement = NO
+INFOPLIST_KEY_NSHumanReadableCopyright = $(BRAND_COPYRIGHT)
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks
+PRODUCT_BUNDLE_IDENTIFIER = $(BRAND_BUNDLE_ID)
+PRODUCT_MODULE_NAME = JamoMoa
+// An app named BRAND_NAME, never one named after a target — a project elsewhere may build these sources under other
+// target names.
+PRODUCT_NAME = $(BRAND_NAME)
+REGISTER_APP_GROUPS = YES
+STRING_CATALOG_GENERATE_SYMBOLS = YES
+SWIFT_ACTIVE_COMPILATION_CONDITIONS =
+SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug] = DEBUG
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_EMIT_LOC_STRINGS = YES
+// A warning fails the build, as it does in the layers' package; nothing is switched off.
+SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES
+SWIFT_VERSION = 6.0
+
+// The release bumps these two.
+MARKETING_VERSION = 0.9.8
+CURRENT_PROJECT_VERSION = 19

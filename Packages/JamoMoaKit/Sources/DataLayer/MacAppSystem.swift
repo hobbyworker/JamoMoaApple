@@ -1,0 +1,72 @@
+import AppKit
+import Domain
+import ServiceManagement
+
+/// ``AppSystem`` on macOS: Login Items through `SMAppService`, the Dock icon through the activation policy, the next
+/// launch's languages through the app's defaults, a fresh instance through Launch Services, and quitting through
+/// `NSApplication`.
+@MainActor
+public final class MacAppSystem: AppSystem {
+    private let appURL: URL
+    private let settings: SettingsDomain
+
+    /// - Parameters:
+    ///   - appURL: the app's own bundle — what a relaunch opens.
+    ///   - settings: the app's, which keep the next launch's languages.
+    public init(appURL: URL, settings: SettingsDomain) {
+        self.appURL = appURL
+        self.settings = settings
+    }
+
+    public var launchesAtLogin: Bool {
+        SMAppService.mainApp.status == .enabled
+    }
+
+    public func setLaunchesAtLogin(_ on: Bool) throws(FileFailure) {
+        do {
+            if on {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            throw FileFailure(systemError: error)
+        }
+    }
+
+    /// `.regular` shows the Dock icon and the app menu bar; `.accessory` keeps the app to its status item. The flip
+    /// is immediate — no relaunch.
+    public func showDockIcon(_ shows: Bool) {
+        NSApp.setActivationPolicy(shows ? .regular : .accessory)
+    }
+
+    /// The system's own key for the app's languages, in the app's defaults — read once at launch.
+    public func setPreferredLanguages(_ codes: [String]?) {
+        settings.defaults.setPreferenceValue(codes.map { .array($0.map(PreferenceValue.string)) },
+                                             forKey: SettingKeys.appleLanguages)
+    }
+
+    /// `NSWorkspace.openApplication` rather than spawning `/usr/bin/open` through `Process`: the latter requires
+    /// escaping the sandbox, while Launch Services is sandbox-safe. `createsNewApplicationInstance` is the critical
+    /// flag — without it Launch Services notices the app is already running and just activates this instance.
+    ///
+    /// Launch Services never brings a menu-bar app forward, so the new instance would come up behind whatever app is
+    /// in front once this one quits. This instance is in front — the user just asked for the relaunch — and hands the
+    /// front to the new one before it goes. The new instance can't be told it is a relaunch and come forward itself:
+    /// from a sandboxed app, the arguments a launch is given never reach the app it opens.
+    public func openNewInstance() async throws(FileFailure) {
+        let configuration = NSWorkspace.OpenConfiguration()
+        configuration.createsNewApplicationInstance = true
+        let instance: NSRunningApplication
+        do {
+            instance = try await NSWorkspace.shared.openApplication(at: appURL, configuration: configuration)
+        } catch {
+            throw FileFailure(systemError: error)
+        }
+        instance.activate(from: .current)
+    }
+
+    public func quit() {
+        NSApp.terminate(nil)
+    }
+}

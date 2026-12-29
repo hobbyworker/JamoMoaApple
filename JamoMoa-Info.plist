@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+		Keys Xcode's INFOPLIST_KEY_* settings can't set. Everything else is generated (GENERATE_INFOPLIST_FILE) and
+		merged on top. The values in $(…) are build settings from Signing.xcconfig (BRAND_*); the source carries none.
+
+		LSHasLocalizedDisplayName makes Finder read the localized CFBundleDisplayName from InfoPlist.strings, when the
+		build has one.
+	-->
+	<key>LSHasLocalizedDisplayName</key>
+	<true/>
+
+	<!--
+		The product's site. Settings ▸ About links to its support and privacy pages; empty means no links.
+	-->
+	<key>BrandSiteURL</key>
+	<string>$(BRAND_SITE_URL)</string>
+
+	<!--
+		The Finder services (right-click ▸ Services). NSMessage is the selector ServiceProvider implements — a mismatch
+		is not a build error, only a console message when the service is used. NSPortName must equal the executable's
+		name. NSRequiredContext must be present (empty means no restriction) or the services never reach Finder's menu.
+		public.item covers files and folders. The titles are localized by a ServicesMenu.strings keyed by these
+		defaults, in the system language.
+	-->
+	<key>NSServices</key>
+	<array>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>$(BRAND_NAME): Compose</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>composeFilesService</string>
+			<key>NSPortName</key>
+			<string>$(EXECUTABLE_NAME)</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>$(BRAND_NAME): Decompose</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>decomposeFilesService</string>
+			<key>NSPortName</key>
+			<string>$(EXECUTABLE_NAME)</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>$(BRAND_NAME): Open</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>openFilesService</string>
+			<key>NSPortName</key>
+			<string>$(EXECUTABLE_NAME)</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSMenuItem</key>
+			<dict>
+				<key>default</key>
+				<string>$(BRAND_NAME): Compress…</string>
+			</dict>
+			<key>NSMessage</key>
+			<string>compressFilesService</string>
+			<key>NSPortName</key>
+			<string>$(EXECUTABLE_NAME)</string>
+			<key>NSRequiredContext</key>
+			<dict/>
+			<key>NSSendFileTypes</key>
+			<array>
+				<string>public.item</string>
+			</array>
+		</dict>
+	</array>
+</dict>
+</plist>

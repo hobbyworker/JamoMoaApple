@@ -1,0 +1,13 @@
+# Your names and team — copied from Signing.xcconfig.example.
+Signing.xcconfig
+
+# Build products and caches.
+build/
+.build/
+DerivedData/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# macOS
+.DS_Store

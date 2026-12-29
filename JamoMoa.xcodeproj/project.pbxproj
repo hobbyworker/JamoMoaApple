@@ -1,0 +1,513 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		4A4D0C0F0000000000000004 /* Localizable.strings in Vietnamese for KeyboardShortcuts */ = {isa = PBXBuildFile; fileRef = 4A4D0C0F0000000000000003 /* Localizable.strings */; };
+		4A4D0E0F0000000000000003 /* Domain in Frameworks */ = {isa = PBXBuildFile; productRef = 4A4D0E0F0000000000000002 /* Domain */; };
+		4A4D0E0F0000000000000005 /* DataLayer in Frameworks */ = {isa = PBXBuildFile; productRef = 4A4D0E0F0000000000000004 /* DataLayer */; };
+		4A4D0E0F0000000000000007 /* Presentation in Frameworks */ = {isa = PBXBuildFile; productRef = 4A4D0E0F0000000000000006 /* Presentation */; };
+		D30A09ED2FB942770023CA13 /* KeyboardShortcuts in Frameworks */ = {isa = PBXBuildFile; productRef = D30A09EC2FB942770023CA13 /* KeyboardShortcuts */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		D35364C12FB59B13001D9A9F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D35364A62FB59B11001D9A9F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D35364AD2FB59B11001D9A9F;
+			remoteInfo = JamoMoa;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4A4D0C0F0000000000000005 /* Vietnamese for KeyboardShortcuts */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = KeyboardShortcuts_KeyboardShortcuts.bundle/Contents/Resources;
+			dstSubfolderSpec = 7;
+			files = (
+				4A4D0C0F0000000000000004 /* Localizable.strings in Vietnamese for KeyboardShortcuts */,
+			);
+			name = "Vietnamese for KeyboardShortcuts";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		4A4D0C0F0000000000000001 /* Signing.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.xcconfig; sourceTree = "<group>"; };
+		4A4D0C0F0000000000000002 /* JamoMoa.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = JamoMoa.xcconfig; sourceTree = "<group>"; };
+		4A4D0C0F0000000000000003 /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = Localizable.strings; path = PackageTranslations/KeyboardShortcuts/vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		D35364AE2FB59B12001D9A9F /* JamoMoa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JamoMoa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D35364C02FB59B13001D9A9F /* JamoMoaTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JamoMoaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		D35364B02FB59B12001D9A9F /* JamoMoa */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = JamoMoa;
+			sourceTree = "<group>";
+		};
+		D35364C32FB59B13001D9A9F /* JamoMoaTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = JamoMoaTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		D35364AB2FB59B11001D9A9F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A4D0E0F0000000000000003 /* Domain in Frameworks */,
+				4A4D0E0F0000000000000005 /* DataLayer in Frameworks */,
+				4A4D0E0F0000000000000007 /* Presentation in Frameworks */,
+				D30A09ED2FB942770023CA13 /* KeyboardShortcuts in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D35364BD2FB59B13001D9A9F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D30A09EE2FB942E60023CA13 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D35364A52FB59B11001D9A9F = {
+			isa = PBXGroup;
+			children = (
+				4A4D0C0F0000000000000001 /* Signing.xcconfig */,
+				4A4D0C0F0000000000000002 /* JamoMoa.xcconfig */,
+				4A4D0C0F0000000000000003 /* Localizable.strings */,
+				D35364B02FB59B12001D9A9F /* JamoMoa */,
+				D35364C32FB59B13001D9A9F /* JamoMoaTests */,
+				D30A09EE2FB942E60023CA13 /* Frameworks */,
+				D35364AF2FB59B12001D9A9F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D35364AF2FB59B12001D9A9F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D35364AE2FB59B12001D9A9F /* JamoMoa.app */,
+				D35364C02FB59B13001D9A9F /* JamoMoaTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		D35364AD2FB59B11001D9A9F /* JamoMoa */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D35364D42FB59B13001D9A9F /* Build configuration list for PBXNativeTarget "JamoMoa" */;
+			buildPhases = (
+				D35364AA2FB59B11001D9A9F /* Sources */,
+				D35364AB2FB59B11001D9A9F /* Frameworks */,
+				D35364AC2FB59B11001D9A9F /* Resources */,
+				4A4D0C0F0000000000000005 /* Vietnamese for KeyboardShortcuts */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				D35364B02FB59B12001D9A9F /* JamoMoa */,
+			);
+			name = JamoMoa;
+			packageProductDependencies = (
+				4A4D0E0F0000000000000002 /* Domain */,
+				4A4D0E0F0000000000000004 /* DataLayer */,
+				4A4D0E0F0000000000000006 /* Presentation */,
+				D30A09EC2FB942770023CA13 /* KeyboardShortcuts */,
+			);
+			productName = JamoMoa;
+			productReference = D35364AE2FB59B12001D9A9F /* JamoMoa.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D35364BF2FB59B13001D9A9F /* JamoMoaTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D35364D72FB59B13001D9A9F /* Build configuration list for PBXNativeTarget "JamoMoaTests" */;
+			buildPhases = (
+				D35364BC2FB59B13001D9A9F /* Sources */,
+				D35364BD2FB59B13001D9A9F /* Frameworks */,
+				D35364BE2FB59B13001D9A9F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D35364C22FB59B13001D9A9F /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				D35364C32FB59B13001D9A9F /* JamoMoaTests */,
+			);
+			name = JamoMoaTests;
+			packageProductDependencies = (
+			);
+			productName = JamoMoaTests;
+			productReference = D35364C02FB59B13001D9A9F /* JamoMoaTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D35364A62FB59B11001D9A9F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					D35364AD2FB59B11001D9A9F = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					D35364BF2FB59B13001D9A9F = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = D35364AD2FB59B11001D9A9F;
+					};
+				};
+			};
+			buildConfigurationList = D35364A92FB59B11001D9A9F /* Build configuration list for PBXProject "JamoMoa" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ko,
+				vi,
+				ja,
+				Base,
+			);
+			mainGroup = D35364A52FB59B11001D9A9F;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				4A4D0E0F0000000000000001 /* XCLocalSwiftPackageReference "Packages/JamoMoaKit" */,
+				D30A09EB2FB942770023CA13 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D35364AF2FB59B12001D9A9F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D35364AD2FB59B11001D9A9F /* JamoMoa */,
+				D35364BF2FB59B13001D9A9F /* JamoMoaTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D35364AC2FB59B11001D9A9F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D35364BE2FB59B13001D9A9F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		D35364AA2FB59B11001D9A9F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D35364BC2FB59B13001D9A9F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		D35364C22FB59B13001D9A9F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D35364AD2FB59B11001D9A9F /* JamoMoa */;
+			targetProxy = D35364C12FB59B13001D9A9F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		D35364D22FB59B13001D9A9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4A4D0C0F0000000000000001 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		D35364D32FB59B13001D9A9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4A4D0C0F0000000000000001 /* Signing.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		D35364D52FB59B13001D9A9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4A4D0C0F0000000000000002 /* JamoMoa.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		D35364D62FB59B13001D9A9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4A4D0C0F0000000000000002 /* JamoMoa.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+		D35364D82FB59B13001D9A9F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.9.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRAND_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(BRAND_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(BRAND_NAME)";
+			};
+			name = Debug;
+		};
+		D35364D92FB59B13001D9A9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 0.9.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BRAND_BUNDLE_ID).tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/$(BRAND_NAME).app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/$(BRAND_NAME)";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		D35364A92FB59B11001D9A9F /* Build configuration list for PBXProject "JamoMoa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D35364D22FB59B13001D9A9F /* Debug */,
+				D35364D32FB59B13001D9A9F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D35364D42FB59B13001D9A9F /* Build configuration list for PBXNativeTarget "JamoMoa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D35364D52FB59B13001D9A9F /* Debug */,
+				D35364D62FB59B13001D9A9F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D35364D72FB59B13001D9A9F /* Build configuration list for PBXNativeTarget "JamoMoaTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D35364D82FB59B13001D9A9F /* Debug */,
+				D35364D92FB59B13001D9A9F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		4A4D0E0F0000000000000001 /* XCLocalSwiftPackageReference "Packages/JamoMoaKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/JamoMoaKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		D30A09EB2FB942770023CA13 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sindresorhus/KeyboardShortcuts";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		4A4D0E0F0000000000000002 /* Domain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4A4D0E0F0000000000000001 /* XCLocalSwiftPackageReference "Packages/JamoMoaKit" */;
+			productName = Domain;
+		};
+		4A4D0E0F0000000000000004 /* DataLayer */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4A4D0E0F0000000000000001 /* XCLocalSwiftPackageReference "Packages/JamoMoaKit" */;
+			productName = DataLayer;
+		};
+		4A4D0E0F0000000000000006 /* Presentation */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4A4D0E0F0000000000000001 /* XCLocalSwiftPackageReference "Packages/JamoMoaKit" */;
+			productName = Presentation;
+		};
+		D30A09EC2FB942770023CA13 /* KeyboardShortcuts */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D30A09EB2FB942770023CA13 /* XCRemoteSwiftPackageReference "KeyboardShortcuts" */;
+			productName = KeyboardShortcuts;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D35364A62FB59B11001D9A9F /* Project object */;
+}

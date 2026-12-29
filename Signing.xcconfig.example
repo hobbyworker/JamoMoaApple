@@ -1,0 +1,19 @@
+// Who builds the app and under which names. Copy this file to Signing.xcconfig (ignored by git) and fill it in;
+// the project reads it as its base configuration. `//` starts a comment in this file, so write addresses as
+// `https:/$()/example.com`.
+
+// Your Apple Developer team.
+DEVELOPMENT_TEAM =
+
+// The name the user sees — also the app's file name and its executable.
+BRAND_NAME =
+
+// The app's bundle ID. The tests take it with `.tests` after it.
+BRAND_BUNDLE_ID =
+
+// The product's site, without a trailing slash. Settings ▸ About links to its `/support/` and `/privacy/` pages
+// in the app's language (`<site>/ko/support/`; English at the root). Empty: no links.
+BRAND_SITE_URL =
+
+// The line at the bottom of Settings ▸ About. Empty: no line.
+BRAND_COPYRIGHT =

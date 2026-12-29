@@ -1,0 +1,6066 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {},
+    "%@ Log" : {
+      "comment" : "Title of the developer-mode log window. Includes the app name so the Dock's window list and the Windows submenu distinguish it from unrelated apps' log windows.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ ログ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 로그"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhật ký %@"
+          }
+        }
+      }
+    },
+    "%@ Settings" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 설정"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt %@"
+          }
+        }
+      }
+    },
+    "%@ and %lld more" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ ほか%2$lld件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 외 %2$lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ và %2$lld mục khác"
+          }
+        }
+      }
+    },
+    "%@ needs to relaunch to apply the change." : {
+      "comment" : "LanguagePicker — alert body explaining the relaunch requirement. %@ is the app's localized display name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を適用するには、%@を再起動する必要があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 사항을 적용하려면 %@를 다시 실행해야 합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cần khởi chạy lại để áp dụng thay đổi."
+          }
+        }
+      }
+    },
+    "%@ uses the following open source packages. Below is the original license each package publishes in its source repository." : {
+      "comment" : "LicensesSheet — intro paragraph above the rendered LICENSES.md markdown.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@は次のオープンソースパッケージを使用しています。以下は、各パッケージがソースリポジトリで公開しているライセンスの原文です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@는 다음 오픈소스 패키지를 사용합니다. 아래는 각 패키지가 소스 저장소에 게시한 라이선스 원문입니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sử dụng các gói nguồn mở sau. Bên dưới là nguyên văn giấy phép mà mỗi gói công bố trong kho mã nguồn của mình."
+          }
+        }
+      }
+    },
+    "%lld composed" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合 %lld 件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합침 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld đã ghép"
+          }
+        }
+      }
+    },
+    "%lld decomposed" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解 %lld 件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld đã tách"
+          }
+        }
+      }
+    },
+    "%lld failed" : {
+      "comment" : "Status bar — count of items whose conversion failed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗 %lld 件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실패 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld thất bại"
+          }
+        }
+      }
+    },
+    "%lld folder(s) in the saved list of watched folders can't be read. They stay in the list, but aren't watched." : {
+      "comment" : "Banner at the top of the Watched Folders window when some folders of the saved list couldn't be read while the rest could. %lld is how many.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されている自動フォルダのリストのうち、フォルダ%lld個を読み込めませんでした。リストにはそのまま残りますが、監視されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 자동 폴더 목록에서 폴더 %lld개를 읽지 못했습니다. 목록에는 그대로 남아 있지만 감시되지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể đọc %lld thư mục trong danh sách thư mục tự động đã lưu. Chúng vẫn nằm trong danh sách nhưng không được theo dõi."
+          }
+        }
+      }
+    },
+    "%lld name(s) aren't allowed on Windows. In the zip they are spelled with _." : {
+      "comment" : "Under “Compressed into …”: how many names in the zip aren't the ones on disk — a character Windows doesn't allow became _, or a name it keeps for itself, like CON, got one after it.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld個の名前がWindowsで使えないため、zipの中では_を入れて直しました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름 %lld개가 윈도우에서 쓸 수 없는 이름이라, zip 안에서는 _를 넣어 고쳤습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tên không dùng được trên Windows. Trong tệp zip, các tên đó được sửa bằng dấu _."
+          }
+        }
+      }
+    },
+    "%lld socket, pipe or device file(s) have nothing in them, and aren't in the zip." : {
+      "comment" : "Under “Compressed into …”: how many sockets, pipes and device files were among what was compressed. They have a name and no contents, so they were left out of the zip.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソケット・パイプ・デバイスファイル%lld個は中身がないため、zipに入れませんでした。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소켓, 파이프, 장치 파일 %lld개는 담을 내용이 없어 zip에 넣지 않았습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tệp socket, pipe hoặc thiết bị không có nội dung nên không được đưa vào tệp zip."
+          }
+        }
+      }
+    },
+    "%lld to compose" : {
+      "comment" : "ContentView status — count of decomposed items still to compose.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合対象 %lld 件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합칠 항목 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld cần ghép"
+          }
+        }
+      }
+    },
+    "%lld total" : {
+      "comment" : "Status bar — total number of items in the list.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "全 %lld 件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld mục"
+          }
+        }
+      }
+    },
+    "%lld unreadable" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み取り不可 %lld 件"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽기 실패 %lld개"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld không đọc được"
+          }
+        }
+      }
+    },
+    ", " : {
+      "comment" : "What sets the counts of a result apart, as in “3 composed, 1 failed”: the mark the language puts between a list's items, with the space after it where the language has one.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "、"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : ", "
+          }
+        }
+      }
+    },
+    "A folder can't be copied into itself." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダをそのフォルダ自身の中にコピーすることはできません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 자기 자신 안에 복사할 수 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể sao chép một thư mục vào chính nó."
+          }
+        }
+      }
+    },
+    "A name another device stored decomposed may fail to compose, or stay decomposed though it is shown as composed. Rename such a file on that device or on Windows." : {
+      "comment" : "Details of the volume notice (exFAT, FAT, SMB) — a point: names written by another device, such as the NAS itself.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかの機器が分解した形式で保存した名前は、結合に失敗したり、結合済みと表示されても分解されたまま残ったりすることがあります。そのような名前は、その機器かWindowsで変更してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 기기가 분해된 꼴로 저장한 이름은 합치기가 실패하거나, 합쳐졌다고 나와도 분해된 채 남을 수 있습니다. 그런 이름은 그 기기나 윈도우에서 바꾸세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với tên do thiết bị khác lưu ở dạng tách, Ghép có thể thất bại, hoặc tên vẫn ở dạng tách dù được hiển thị là đã ghép. Hãy đổi những tên như vậy trên thiết bị đó hoặc trên Windows."
+          }
+        }
+      }
+    },
+    "A socket, a pipe or a device file has nothing in it to put in a zip." : {
+      "comment" : "Why a zip wasn't made: everything that was to go into it was a socket, a pipe or a device file. Shown after the item's path.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ソケット・パイプ・デバイスファイルには、zipに入れる中身がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "소켓, 파이프, 장치 파일에는 zip에 담을 내용이 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp socket, pipe hoặc thiết bị không có nội dung để đưa vào tệp zip."
+          }
+        }
+      }
+    },
+    "About" : {
+      "comment" : "PreferenceView sidebar — About category. Shows app name, version + build, copyright, and a help link.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "情報"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "정보"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu"
+          }
+        }
+      }
+    },
+    "About %@" : {
+      "comment" : "App menu item that replaces the default \"About <App>\". Opens the Settings window pre-selected on the About tab. %@ is the localized app display name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@について"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@에 관하여"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giới thiệu về %@"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "comment" : "NSOpenPanel prompt (confirm button) when picking a folder to watch.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm"
+          }
+        }
+      }
+    },
+    "Add Watched Folder…" : {
+      "comment" : "Watched Folders window — add-folder button (sidebar + empty state).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダを追加…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더 추가…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm thư mục tự động…"
+          }
+        }
+      }
+    },
+    "Add a folder and %@ will automatically compose file names added to it." : {
+      "comment" : "Watched Folders window — empty-state description.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを追加すると、その中に追加されるファイル名が自動的に結合されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 추가하면 그 안에 추가되는 파일 이름을 자동으로 합칩니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm một thư mục và %@ sẽ tự động ghép tên tệp được thêm vào đó."
+          }
+        }
+      }
+    },
+    "Add folder contents too" : {
+      "comment" : "QuickOptionsBar — toggle: recurse into dropped folders.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダの中身もすべて追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 내용까지 모두 추가"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm cả nội dung thư mục"
+          }
+        }
+      }
+    },
+    "Add to the bar" : {
+      "comment" : "Quick-options customizer — help/accessibility label on a hidden row's + button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーに追加"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바에 추가"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thêm vào thanh"
+          }
+        }
+      }
+    },
+    "Always on top" : {
+      "comment" : "QuickOptionsBar — toggle: keep the window floating above other apps.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "常に最前面に表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항상 맨 위에 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luôn ở trên cùng"
+          }
+        }
+      }
+    },
+    "Always show sections" : {
+      "comment" : "Quick-options customizer — toggle: pin each bar row's 'sub-tab › section' breadcrumb visible instead of revealing it only on hover. (Restored pre-2026-07 feature; original translations.)",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セクションを常に表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "섹션 항상 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luôn hiển thị mục"
+          }
+        }
+      }
+    },
+    "Another app is using it. Try again in a moment." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ほかのアプリが使用中です。しばらくしてから、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 앱이 쓰고 있습니다. 잠시 뒤에 다시 하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng khác đang dùng mục này. Hãy thử lại sau giây lát."
+          }
+        }
+      }
+    },
+    "App" : {
+      "comment" : "GeneralPreferencePane — section header for app-level behavior (launch at login, and a row the build may add).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "comment" : "PreferenceView General pane — label for the appearance (light/dark) picker.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "外観"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "화면 모드"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giao diện"
+          }
+        }
+      }
+    },
+    "Auto-compose finished" : {
+      "comment" : "Notification title — a watched-folder auto-compose batch finished.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動結合が完了しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 합치기 완료"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tự động ghép xong"
+          }
+        }
+      }
+    },
+    "Banners won't appear regardless of the settings below." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "下の設定に関係なく、バナーは表示されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아래 설정과 관계없이 배너가 표시되지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Biểu ngữ sẽ không hiển thị bất kể các cài đặt bên dưới."
+          }
+        }
+      }
+    },
+    "Buttons shown" : {
+      "comment" : "QuickOptionItem — label of the row-buttons editor when it sits in a quick-options bar.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "表示するボタン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시할 버튼"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nút hiển thị"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Reset-settings confirmation — cancel button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "취소"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hủy"
+          }
+        }
+      }
+    },
+    "Changes in this folder can't be followed right now, so names aren't composed as files arrive. Rescan composes them." : {
+      "comment" : "Watched Folders window — a folder that is open but that macOS started no watch on: the status dot's label and the strip above its list, beside “Try Again”. “Rescan” is the button's name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在このフォルダの変更を追跡できないため、ファイルが入っても名前は合成されません。「再スキャン」で合成されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금은 이 폴더의 변경을 감지할 수 없어, 파일이 들어와도 이름이 조합되지 않습니다. ‘다시 스캔’을 누르면 조합됩니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện không thể theo dõi thay đổi trong thư mục này, nên tên không được ghép khi có tệp mới. Bấm “Quét lại” để ghép."
+          }
+        }
+      }
+    },
+    "Choose a folder to watch" : {
+      "comment" : "NSOpenPanel message when picking a folder to watch.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "監視するフォルダを選択"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "감시할 폴더를 선택하세요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn thư mục để theo dõi"
+          }
+        }
+      }
+    },
+    "Choose and order the options shown in the quick options bar at the bottom of the window." : {
+      "comment" : "Features pane — caption under the Customize Quick Options button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウ下部のクイックオプションバーに表示するオプションと順序を選択します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "창 하단의 빠른 옵션 바에 표시할 옵션과 순서를 선택합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chọn và sắp xếp các tùy chọn hiển thị trên thanh tùy chọn nhanh ở cuối cửa sổ."
+          }
+        }
+      }
+    },
+    "Clear Activity" : {
+      "comment" : "Watched folder recent-activity feed — right-click action.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アクティビティをクリア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 활동 지우기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa hoạt động"
+          }
+        }
+      }
+    },
+    "Clear Log" : {
+      "comment" : "Log window — clears the in-memory log buffer.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログをクリア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그 지우기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xóa nhật ký"
+          }
+        }
+      }
+    },
+    "Click a button to show or hide it; drag to reorder. At least one stays visible." : {
+      "comment" : "FeaturesPreferencePane — caption under the row-buttons editor. Kept to one line at the pane's 460pt width in every language; re-measure if reworded.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クリックで表示/非表示、ドラッグで並び替えます。少なくとも 1 つは表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "클릭하면 표시/숨김이 바뀌고, 드래그하면 순서가 바뀝니다. 최소한 한 개는 표시됩니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bấm để hiện hoặc ẩn, kéo để sắp xếp. Ít nhất một nút luôn hiển thị."
+          }
+        }
+      }
+    },
+    "Close" : {
+      "comment" : "LicensesSheet — dismiss button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đóng"
+          }
+        }
+      }
+    },
+    "Collapsed" : {
+      "comment" : "What VoiceOver says of a strip's header while the strip is closed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "折りたたみ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "접힘"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã thu gọn"
+          }
+        }
+      }
+    },
+    "Compose" : {
+      "comment" : "PlanListView — per-row button: compose this name (NFD → NFC).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép"
+          }
+        }
+      }
+    },
+    "Compose ${files}" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${files}を結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${files} 합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép ${files}"
+          }
+        }
+      }
+    },
+    "Compose ${text}" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${text}を結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${text} 합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép ${text}"
+          }
+        }
+      }
+    },
+    "Compose All" : {
+      "comment" : "ContentView action bar — compose every decomposed item.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép tất cả"
+          }
+        }
+      }
+    },
+    "Compose Files" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルを結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép tệp"
+          }
+        }
+      }
+    },
+    "Compose Selected (%lld)" : {
+      "comment" : "Main window action bar — composes only the selected rows.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択項目を結合 (%lld)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 항목 합치기 (%lld)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép mục đã chọn (%lld)"
+          }
+        }
+      }
+    },
+    "Compose Text" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストを結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스트 합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép văn bản"
+          }
+        }
+      }
+    },
+    "Compose failed: %@ — %@" : {
+      "comment" : "Developer log — a compose attempt failed (path — error).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合に失敗: %@ — %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합치기 실패: %@ — %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép thất bại: %@ — %@"
+          }
+        }
+      }
+    },
+    "Compose finished" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합치기 완료"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã ghép xong"
+          }
+        }
+      }
+    },
+    "Compose name" : {
+      "comment" : "QuickOptionsBar + FeaturesPreferencePane — toggle under the 'Copying' group: copy the composed (NFC) name vs the decomposed (NFD) name. The 'Copying' caption supplies the 'when copying' context, so the label stays short.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "文字を結合"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자모 합치기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép dấu"
+          }
+        }
+      }
+    },
+    "Compose or Decompose" : {
+      "comment" : "RowAction — chip label for the row's convert slot, which shows Compose or Decompose depending on the row's form.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合 / 分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합치기 / 분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ghép / Tách"
+          }
+        }
+      }
+    },
+    "Composed" : {
+      "comment" : "PlanListView — subtitle for a composed (NFC) row.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합쳐짐"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã ghép"
+          }
+        }
+      }
+    },
+    "Composed: %@ → %@" : {
+      "comment" : "Developer log — a name was composed (NFD → NFC).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合: %@ → %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합침: %@ → %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã ghép: %@ → %@"
+          }
+        }
+      }
+    },
+    "Converts text to decomposed (NFD) Unicode form. Does not touch any files." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストを分解（NFD）Unicode形式に変換します。ファイルには触れません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스트를 조합형(NFD) 유니코드로 변환합니다. 파일은 건드리지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển văn bản sang dạng Unicode tách rời (NFD). Không chạm vào tệp nào."
+          }
+        }
+      }
+    },
+    "Converts text to precomposed (NFC) Unicode form. Does not touch any files." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストを合成済み（NFC）Unicode形式に変換します。ファイルには触れません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스트를 완성형(NFC) 유니코드로 변환합니다. 파일은 건드리지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển văn bản sang dạng Unicode dựng sẵn (NFC). Không chạm vào tệp nào."
+          }
+        }
+      }
+    },
+    "Copied %lld item(s) into %@" : {
+      "comment" : "Activity/log — files dropped on the Watched Folders window were copied in.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld個の項目を%@にコピーしました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 항목을 %@에 복사했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã sao chép %lld mục vào %@"
+          }
+        }
+      }
+    },
+    "Copied: [%@] → [%@]" : {
+      "comment" : "Log line — the row's name was copied. 1st arg: the original on-disk name; 2nd arg: the value that actually went on the pasteboard (after the compose / extension quick options reshape it). Both are wrapped in [ ] so leading/trailing whitespace stays visible, and NFD content on either side is spelled out by NameDecomposition before substitution.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピー: [%1$@] → [%2$@]"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복사: [%1$@] → [%2$@]"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã sao chép: [%1$@] → [%2$@]"
+          }
+        }
+      }
+    },
+    "Copy composed name" : {
+      "comment" : "PlanListView — tooltip on the per-row copy button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合した名前をコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합친 이름 복사"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép tên đã ghép"
+          }
+        }
+      }
+    },
+    "Copy failed: %@ — %@" : {
+      "comment" : "Activity/log — a drop-copy into a watched folder failed (name — error).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コピーに失敗: %@ — %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "복사 실패: %@ — %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép thất bại: %@ — %@"
+          }
+        }
+      }
+    },
+    "Copy name as on disk" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスク上の名前のままコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디스크상 이름 그대로 복사"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép tên như trên đĩa"
+          }
+        }
+      }
+    },
+    "Copying file name" : {
+      "comment" : "FeaturesPreferencePane + QuickOptionsBar — section header / group caption for the file-name copy options (compose NFC, include extension). Names the *file's* name explicitly so it's clear what gets copied.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル名のコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일명 복사"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sao chép tên tệp"
+          }
+        }
+      }
+    },
+    "Couldn't Add “%@”" : {
+      "comment" : "Watched Folders window — alert title when a folder picked in the open panel can't be added. %@ is the folder's name. The alert's text is the system's own words.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」を追加できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” 폴더를 추가하지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể thêm “%@”"
+          }
+        }
+      }
+    },
+    "Couldn't Change Launch at Login" : {
+      "comment" : "Settings — alert title when the system refused turning “Launch at login” on or off.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン時に開く設定を変更できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인 시 자동 실행을 바꾸지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể thay đổi Mở khi đăng nhập"
+          }
+        }
+      }
+    },
+    "Couldn't Export Settings" : {
+      "comment" : "Settings > General — alert title when the settings file can't be written. The alert's text is the system's own words.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を書き出せませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정을 내보내지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể xuất cài đặt"
+          }
+        }
+      }
+    },
+    "Couldn't Import Settings" : {
+      "comment" : "Settings > General — alert title when the chosen file can't be read or isn't a settings file. Nothing changed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정을 가져오지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể nhập cài đặt"
+          }
+        }
+      }
+    },
+    "Couldn't Relaunch" : {
+      "comment" : "Settings — alert title when a relaunch (after a language change, an import or a reset) can't open the new instance. The app keeps running.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再起動できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 실행하지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể khởi chạy lại"
+          }
+        }
+      }
+    },
+    "Couldn't add watched folder: %@ — %@" : {
+      "comment" : "Developer log — creating the security-scoped bookmark failed (path — error).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダを追加できませんでした: %@ — %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더를 추가하지 못했습니다: %@ — %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể thêm thư mục tự động: %@ — %@"
+          }
+        }
+      }
+    },
+    "Couldn't Save Log" : {
+      "comment" : "Log window — alert title when the copy the user saves can't be written. The alert's text is the system's own words.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログを保存できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그를 저장하지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể lưu nhật ký"
+          }
+        }
+      }
+    },
+    "Couldn't read %lld item(s)" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld個の項目を読み込めませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld개 항목을 읽지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể đọc %lld mục"
+          }
+        }
+      }
+    },
+    "Customize Quick Options…" : {
+      "comment" : "Features pane — button opening the quick-options customizer sheet.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイックオプションをカスタマイズ…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 옵션 사용자화…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tùy chỉnh Tùy chọn nhanh…"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "comment" : "AppearancePicker — option: force the dark color scheme.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ダーク"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다크"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tối"
+          }
+        }
+      }
+    },
+    "Date Added" : {
+      "comment" : "NormalizationTable — column header (Finder-style).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "追加日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "추가일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngày thêm"
+          }
+        }
+      }
+    },
+    "Date Created" : {
+      "comment" : "NormalizationTable — column header (Finder-style).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作成日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "생성일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngày tạo"
+          }
+        }
+      }
+    },
+    "Date Modified" : {
+      "comment" : "NormalizationTable — column header (Finder-style).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更日"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "수정일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngày sửa đổi"
+          }
+        }
+      }
+    },
+    "Decompose" : {
+      "comment" : "PlanListView — per-row button: decompose this name (NFC → NFD).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách"
+          }
+        }
+      }
+    },
+    "Decompose ${files}" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${files}を分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${files} 분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách ${files}"
+          }
+        }
+      }
+    },
+    "Decompose ${text}" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${text}を分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${text} 분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách ${text}"
+          }
+        }
+      }
+    },
+    "Decompose All" : {
+      "comment" : "ContentView action bar — decompose every composed item.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách tất cả"
+          }
+        }
+      }
+    },
+    "Decompose Files" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルを分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일 분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách tệp"
+          }
+        }
+      }
+    },
+    "Decompose Text" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキストを分解"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스트 분해"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách văn bản"
+          }
+        }
+      }
+    },
+    "Decompose failed: %@ — %@" : {
+      "comment" : "Developer log — a decompose attempt failed (path — error).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解に失敗: %@ — %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해 실패: %@ — %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tách thất bại: %@ — %@"
+          }
+        }
+      }
+    },
+    "Decompose finished" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해 완료"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tách xong"
+          }
+        }
+      }
+    },
+    "Decomposed" : {
+      "comment" : "PlanListView — fallback subtitle for a decomposed row with no spelled-out marks.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解済み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해됨"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tách"
+          }
+        }
+      }
+    },
+    "Decomposed · %@ (%lld diacritic(s))" : {
+      "comment" : "PlanListView — subtitle for a decomposed Latin name. %@ is the name with each combining mark made visible, %lld is how many marks split off.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解済み · %1$@ (発音記号 %2$lld 個)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해됨 · %1$@ (발음 부호 %2$lld개)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tách · %1$@ (%2$lld dấu phụ)"
+          }
+        }
+      }
+    },
+    "Decomposed · %@ (%lld jamo)" : {
+      "comment" : "PlanListView — subtitle for a decomposed Hangul name. %@ is the name with conjoining jamo made visible, %lld is how many jamo split off.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解済み · %1$@ (字母 %2$lld 個)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해됨 · %1$@ (자모 %2$lld개)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tách · %1$@ (%2$lld jamo)"
+          }
+        }
+      }
+    },
+    "Decomposed · %@ (%lld sound mark(s))" : {
+      "comment" : "PlanListView — subtitle for a decomposed kana name. %@ is the name with the (semi-)voiced marks made visible, %lld is how many split off.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解済み · %1$@ (濁点・半濁点 %2$lld 個)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해됨 · %1$@ (탁점·반탁점 %2$lld개)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tách · %1$@ (%2$lld dấu âm)"
+          }
+        }
+      }
+    },
+    "Decomposed: %@ → %@" : {
+      "comment" : "Developer log — a name was decomposed (NFC → NFD).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解: %@ → %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해: %@ → %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã tách: %@ → %@"
+          }
+        }
+      }
+    },
+    "Details" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳細"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "세부 정보"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chi tiết"
+          }
+        }
+      }
+    },
+    "Developer" : {
+      "comment" : "PreferenceView — Developer section header.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デベロッパ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개발자"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhà phát triển"
+          }
+        }
+      }
+    },
+    "Developer mode" : {
+      "comment" : "PreferenceView — master toggle for the Developer section.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "デベロッパモード"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개발자 모드"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chế độ nhà phát triển"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "閉じる"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "닫기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đóng"
+          }
+        }
+      }
+    },
+    "Dock" : {
+      "comment" : "UIPreferencePane — section header for the Dock-icon toggle. Proper noun (the macOS Dock); kept untranslated in every locale.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dock"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dock"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dock"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "comment" : "Quick-options customizer — sheet close button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xong"
+          }
+        }
+      }
+    },
+    "Drag files or folders here" : {
+      "comment" : "DropZoneView — primary prompt on the empty drop target.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルやフォルダをここにドラッグ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일이나 폴더를 여기에 끌어다 놓으세요"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kéo tệp hoặc thư mục vào đây"
+          }
+        }
+      }
+    },
+    "Drag options here to show them in the bar" : {
+      "comment" : "Quick-options customizer — placeholder when the top zone is empty.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここにオプションをドラッグするとバーに表示されます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "옵션을 여기로 끌어다 놓으면 바에 표시됩니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kéo tùy chọn vào đây để hiển thị trên thanh"
+          }
+        }
+      }
+    },
+    "Drag to reorder or move between sections." : {
+      "comment" : "Quick-options customizer — hint caption at the bottom of the sheet.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドラッグで並べ替えやセクション間の移動ができます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끌어서 순서를 바꾸거나 구역 간에 이동할 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kéo để sắp xếp lại hoặc di chuyển giữa các phần."
+          }
+        }
+      }
+    },
+    "Drop files here to copy them into this folder" : {
+      "comment" : "Watched Folders window — empty-folder placeholder and status-bar drop hint.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ここにファイルをドロップするとこのフォルダにコピーされます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일을 끌어다 놓으면 이 폴더로 복사됩니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kéo thả tệp vào đây để sao chép vào thư mục này"
+          }
+        }
+      }
+    },
+    "Dropping shows each name's status first;\nconversion runs only when you choose it" : {
+      "comment" : "DropZoneView — secondary hint under the drop target.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ドロップするとまず名前の状態を表示します。\n変換はボタンを押したときに実行されます"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "끌어 놓으면 이름 상태를 먼저 보여주고,\n변환은 직접 누를 때 실행됩니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi thả, trạng thái của tên sẽ hiện ra trước;\nviệc chuyển chỉ chạy khi bạn tự nhấn nút"
+          }
+        }
+      }
+    },
+    "Enable notifications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知を有効にする"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 활성화"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bật thông báo"
+          }
+        }
+      }
+    },
+    "Every preference returns to its default and %@ relaunches. This can't be undone." : {
+      "comment" : "Reset-settings confirmation — alert message.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての設定が初期値に戻り、%@が再起動します。この操作は取り消せません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 설정이 기본값으로 돌아가고 %@가 다시 실행됩니다. 되돌릴 수 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mọi tùy chọn trở về mặc định và %@ khởi động lại. Không thể hoàn tác."
+          }
+        }
+      }
+    },
+    "Everything is shown in the bar" : {
+      "comment" : "Quick-options customizer — placeholder when the bottom zone is empty.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのオプションがバーに表示されています"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 옵션이 바에 표시되어 있습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tất cả tùy chọn đều hiển thị trên thanh"
+          }
+        }
+      }
+    },
+    "Expanded" : {
+      "comment" : "What VoiceOver says of a strip's header while the strip is open.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "展開"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "펼쳐짐"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã mở rộng"
+          }
+        }
+      }
+    },
+    "Export Settings…" : {
+      "comment" : "GeneralPreferencePane footer — button: write all settings to a .plist file.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を書き出す…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 내보내기…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xuất cài đặt…"
+          }
+        }
+      }
+    },
+    "Failed — %@" : {
+      "comment" : "Table status cell — the row's rename failed; what follows the dash is the system's own words for why.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "失敗 — %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "실패 — %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thất bại — %@"
+          }
+        }
+      }
+    },
+    "Features" : {
+      "comment" : "PreferenceView sidebar — Features category (file/name workflow options: import, copying).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "機能"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기능"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tính năng"
+          }
+        }
+      }
+    },
+    "Files" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイル"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp"
+          }
+        }
+      }
+    },
+    "Follow System" : {
+      "comment" : "LanguagePicker — option that defers to the macOS system language (no app-level override).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システムに従う"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 따름"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo hệ thống"
+          }
+        }
+      }
+    },
+    "General" : {
+      "comment" : "PreferenceView sidebar — General category. House for the quick options today; will hold other broad settings (startup, shortcuts) later.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一般"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일반"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chung"
+          }
+        }
+      }
+    },
+    "Hold Reset until the countdown ends." : {
+      "comment" : "Reset-settings sheet — how the hold-to-confirm button works.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "カウントが終わるまで「リセット」ボタンを押し続けてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초기화 버튼을 카운트가 끝날 때까지 누르고 계세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giữ nút Đặt lại cho đến khi đếm ngược kết thúc."
+          }
+        }
+      }
+    },
+    "If it's on a server that isn't connected, this can take a while." : {
+      "comment" : "Watched Folders window — under \"Opening the folder…\".",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "接続していないサーバにあるフォルダは、時間がかかることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "연결되지 않은 서버에 있는 폴더는 시간이 걸릴 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu thư mục nằm trên máy chủ chưa kết nối, việc này có thể mất một lúc."
+          }
+        }
+      }
+    },
+    "Import" : {
+      "comment" : "FeaturesPreferencePane — section header for how items are gathered when brought in (folder recursion on drop / Open panel).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "가져오기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập"
+          }
+        }
+      }
+    },
+    "Import Settings…" : {
+      "comment" : "GeneralPreferencePane footer — button: replace all settings from a .plist file (relaunches).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を読み込む…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 가져오기…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhập cài đặt…"
+          }
+        }
+      }
+    },
+    "Include Folder Contents" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダの内容を含める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더 내용 포함"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bao gồm nội dung thư mục"
+          }
+        }
+      }
+    },
+    "Include extension" : {
+      "comment" : "QuickOptionsBar + FeaturesPreferencePane — toggle under the 'Copying' group: when copying a file's name, include the extension (e.g. `name.txt`). When off, strip it (`name`). Folders are always copied whole.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拡張子を含める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "확장자 포함"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bao gồm phần mở rộng"
+          }
+        }
+      }
+    },
+    "Include subfolders" : {
+      "comment" : "Watched Folders window — per-folder recursion toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サブフォルダを含める"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "하위 폴더 포함"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bao gồm thư mục con"
+          }
+        }
+      }
+    },
+    "Intent compose: %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカット結合: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단축어 합치기: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phím tắt ghép: %@"
+          }
+        }
+      }
+    },
+    "Intent decompose: %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカット分解: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단축어 분해: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phím tắt tách: %@"
+          }
+        }
+      }
+    },
+    "It's locked, or you don't have permission." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロックされているか、アクセス権がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠긴 항목이거나 권한이 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mục này bị khóa hoặc bạn không có quyền."
+          }
+        }
+      }
+    },
+    "Jump to latest" : {
+      "comment" : "Log window — tooltip on the floating button that jumps to the most recent entry when the bottom magnet is released.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最新へ移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최신으로 이동"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đi tới mới nhất"
+          }
+        }
+      }
+    },
+    "Keeps the Watched Folders window above other apps' windows so nothing covers it." : {
+      "comment" : "Help — the watched window's per-window always-on-top quick option.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダウインドウを他のアプリのウインドウの上に維持し、隠れないようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더 창을 다른 앱 창 위에 유지하여 가려지지 않게 합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giữ cửa sổ Thư mục tự động phía trên cửa sổ của các ứng dụng khác để không bị che."
+          }
+        }
+      }
+    },
+    "Keeps the log window above other apps' windows so nothing covers it." : {
+      "comment" : "Log window quick options — tooltip for the always-on-top toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログウインドウを他のアプリのウインドウより前面に保ち、何にも覆われないようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그 창을 다른 앱의 창 위에 띄워, 가려지지 않게 합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giữ cửa sổ nhật ký ở trên cửa sổ của các ứng dụng khác để không bị che."
+          }
+        }
+      }
+    },
+    "Keeps this window above other apps' windows so nothing covers it." : {
+      "comment" : "QuickOptionsBar — tooltip for the \"always on top\" toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このウインドウを常に他のウインドウより前面に表示し、他のアプリに隠されないようにします。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 창을 항상 다른 창 위에 띄워, 다른 앱이 가리지 못하게 합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giữ cửa sổ này luôn nằm trên cửa sổ của các ứng dụng khác để không bị che."
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "comment" : "NormalizationTable — column header (Finder-style file kind).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "種類"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종류"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loại"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "comment" : "PreferenceView General pane — label for the UI language picker.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "言語"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언어"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ"
+          }
+        }
+      }
+    },
+    "Language & Appearance" : {
+      "comment" : "UIPreferencePane — section header grouping language + appearance (how the interface presents itself).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "言語と外観"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언어 및 화면 모드"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ & Giao diện"
+          }
+        }
+      }
+    },
+    "Language Changed" : {
+      "comment" : "LanguagePicker — alert title shown after the user picks a different language.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "言語が変更されました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "언어가 변경되었습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã đổi ngôn ngữ"
+          }
+        }
+      }
+    },
+    "Later" : {
+      "comment" : "LanguagePicker — alert secondary button: defer the relaunch.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "あとで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để sau"
+          }
+        }
+      }
+    },
+    "Launch at login" : {
+      "comment" : "GeneralPreferencePane — toggle: add the app to macOS Login Items via SMAppService so it starts at user login.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログイン時に開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그인 시 자동 실행"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở khi đăng nhập"
+          }
+        }
+      }
+    },
+    "Learn More" : {
+      "comment" : "Details of the volume notice — the link under it, to the product's site: a page on USB sticks, NAS and shared folders.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "詳しい情報"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "더 알아보기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm hiểu thêm"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "comment" : "AppearancePicker — option: force the light color scheme.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ライト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "라이트"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sáng"
+          }
+        }
+      }
+    },
+    "Loading…" : {
+      "comment" : "Progress indicator shown while dropped items are being scanned.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み込み中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "불러오는 중…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang tải…"
+          }
+        }
+      }
+    },
+    "Log" : {
+      "comment" : "Log window — window title and menu label.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhật ký"
+          }
+        }
+      }
+    },
+    "macOS didn't accept the change. You can also set it in System Settings, under Login Items." : {
+      "comment" : "Settings — the alert's text when the system refused the “Launch at login” change, followed by the system's own words. “Login Items” is the pane of System Settings, by the system's name for it.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSが変更を受け付けませんでした。システム設定の「ログイン項目」でも変更できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS가 변경을 받아들이지 않았습니다. 시스템 설정의 로그인 항목에서도 바꿀 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS không chấp nhận thay đổi này. Bạn cũng có thể đặt trong Cài đặt hệ thống, ở Mục đăng nhập."
+          }
+        }
+      }
+    },
+    "macOS marks files downloaded from the internet and checks them when they are first opened. Composing a name here removes the mark, so make sure first that you trust the file." : {
+      "comment" : "Details of the volume notice (NFS), under “What isn't guaranteed”. The mark is quarantine.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSは、インターネットからダウンロードしたファイルに印を付け、最初に開くときに確認します。ここで名前を結合するとその印が消えるので、信頼できるファイルか、先に確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS는 인터넷에서 받은 파일에 표시를 해 두고, 처음 열 때 확인합니다. 여기서 이름을 합치면 그 표시가 사라지니, 믿을 수 있는 파일인지 먼저 확인하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS đánh dấu tệp tải về từ internet để kiểm tra khi mở lần đầu. Ghép tên ở đây sẽ làm mất dấu đó, nên hãy chắc chắn trước rằng bạn tin tưởng tệp."
+          }
+        }
+      }
+    },
+    "Manual Convert" : {
+      "comment" : "Menu bar status item AND the main drop/review window's title. Named for the feature (manual, vs the automatic Watched Folders) so the two surfaces read as peer modes.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手動変換"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 변환"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển đổi thủ công"
+          }
+        }
+      }
+    },
+    "Move Earlier" : {
+      "comment" : "Quick options and quick action buttons — an action VoiceOver offers on an item of a list whose order is set by dragging: one place toward the beginning.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "前へ移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앞으로 이동"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển lên trước"
+          }
+        }
+      }
+    },
+    "Move Later" : {
+      "comment" : "Quick options and quick action buttons — an action VoiceOver offers on an item of a list whose order is set by dragging: one place toward the end.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後ろへ移動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "뒤로 이동"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chuyển ra sau"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "comment" : "NormalizationTable — column header (Finder-style).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên"
+          }
+        }
+      }
+    },
+    "No files were provided." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルが指定されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일이 제공되지 않았습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có tệp nào được cung cấp."
+          }
+        }
+      }
+    },
+    "No log entries yet." : {
+      "comment" : "Log window — empty-state placeholder when the buffer is empty.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログはまだありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 로그가 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có mục nhật ký nào."
+          }
+        }
+      }
+    },
+    "No matching entries." : {
+      "comment" : "Log window — empty-state placeholder when a search filter is active but matches nothing.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一致するログがありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일치하는 항목이 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có mục nào khớp."
+          }
+        }
+      }
+    },
+    "No Settings to Export" : {
+      "comment" : "Title of the alert shown when Export Settings… is pressed and no setting was ever changed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "書き出す設定がありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "내보낼 설정이 없습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có cài đặt để xuất"
+          }
+        }
+      }
+    },
+    "No setting has been changed yet, so there is nothing to put in a file." : {
+      "comment" : "Text of the alert shown when Export Settings… is pressed and no setting was ever changed: every setting is still at its default, so no file is offered.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "まだ変更した設定がないため、ファイルに書き出すものがありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아직 바꾼 설정이 없어 파일에 담을 것이 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có cài đặt nào được thay đổi nên không có gì để lưu vào tệp."
+          }
+        }
+      }
+    },
+    "No watched folders" : {
+      "comment" : "Watched Folders window — empty-state title.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダがありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더가 없습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chưa có thư mục tự động"
+          }
+        }
+      }
+    },
+    "Not shown" : {
+      "comment" : "Quick-options customizer — header of the bottom (excluded) zone.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "非表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "표시 안 함"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không hiển thị"
+          }
+        }
+      }
+    },
+    "Nothing to compose" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合する項目はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합칠 항목이 없습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có gì để ghép"
+          }
+        }
+      }
+    },
+    "Nothing to decompose" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分解する項目はありません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "분해할 항목이 없습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không có gì để tách"
+          }
+        }
+      }
+    },
+    "Notification permission hasn't been decided yet." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知の権限はまだ決定されていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 권한이 아직 결정되지 않았습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quyền thông báo chưa được quyết định."
+          }
+        }
+      }
+    },
+    "Notification suppressed (permission denied): %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知は表示されません（権限が拒否されました）: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림 표시 안 함(권한 거부됨): %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã chặn thông báo (bị từ chối quyền): %@"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通知"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thông báo"
+          }
+        }
+      }
+    },
+    "Notifications are turned off in macOS System Settings." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOSのシステム設定で通知がオフになっています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS 시스템 설정에서 알림이 꺼져 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thông báo đã bị tắt trong Cài đặt hệ thống macOS."
+          }
+        }
+      }
+    },
+    "On a USB stick or an SD card (exFAT, FAT) or a NAS (an SMB share), macOS always stores names composed and shows them decomposed. So this Mac can't tell which form a name there is really stored in." : {
+      "comment" : "Details of the volume notice, on a volume (exFAT, FAT, SMB) that stores every name composed and reads every name back decomposed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USBメモリ・SDカード（exFAT・FAT）やNAS（SMB共有フォルダ）では、macOSは名前を常に結合して保存し、分解して表示します。そのため、実際にどの形式で保存されているのか、このMacでは分かりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB 메모리 · SD 카드(exFAT · FAT)나 NAS(SMB 공유 폴더)에서는 macOS가 이름을 언제나 합쳐서 저장하고, 분해해서 보여 줍니다. 그래서 실제로 어떤 꼴로 저장돼 있는지 이 Mac에서는 알 수 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên USB, thẻ SD (exFAT, FAT) hay NAS (thư mục chia sẻ SMB), macOS luôn lưu tên ở dạng ghép nhưng hiển thị ở dạng tách. Vì vậy máy Mac này không biết được tên ở đó thực sự được lưu ở dạng nào."
+          }
+        }
+      }
+    },
+    "On a volume connected through another company's driver (such as Paragon or Tuxera), WebDAV or FUSE, there is no telling beforehand whether a file is safe when its name is composed. Some such volumes delete the file, so names aren't changed here." : {
+      "comment" : "Details of the volume notice, on a volume connected through another maker's driver, FUSE or WebDAV, where the app renames nothing. “Paragon” and “Tuxera” make NTFS drivers — keep the names.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "他社のドライバ（ParagonやTuxeraなど）やWebDAV、FUSEで接続したボリュームでは、名前を結合してもファイルが安全かどうか、前もって分かりません。中にはファイルを削除してしまうボリュームもあるため、ここでは名前を変更しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다른 회사의 드라이버(Paragon · Tuxera 등)나 WebDAV, FUSE로 연결한 볼륨에서는 이름을 합쳐도 파일이 안전한지 미리 알 수 없습니다. 그 가운데에는 파일을 지워 버리는 볼륨도 있어서, 여기서는 이름을 바꾸지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Với ổ đĩa kết nối qua trình điều khiển của hãng khác (như Paragon, Tuxera), WebDAV hoặc FUSE, không thể biết trước ghép tên có an toàn cho tệp hay không. Trong số đó có ổ đĩa xóa luôn cả tệp, nên tên ở đây không được thay đổi."
+          }
+        }
+      }
+    },
+    "On a volume like this, looking for a file with the same name and renaming can't be done in one step. If another program or device creates such a file in between, it is overwritten, so convert while nothing else is using the folder." : {
+      "comment" : "Details of the volume notice (NFS), under “What isn't guaranteed”.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このようなボリュームでは、同じ名前のファイルがないかの確認と名前の変更を一度に行えません。その間にほかのプログラムや機器が同じ名前のファイルを作ると、そのファイルを上書きしてしまうので、ほかでこのフォルダを使っていないときに変換してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이런 볼륨에서는 같은 이름의 파일이 있는지 보는 것과 이름을 바꾸는 것을 한 번에 할 수 없습니다. 그 사이에 다른 프로그램이나 기기가 같은 이름의 파일을 만들면 그 파일을 덮어쓰게 되니, 다른 곳에서 이 폴더를 쓰지 않을 때 바꾸세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa loại này không cho phép kiểm tra tệp trùng tên và đổi tên trong cùng một bước. Nếu ở giữa có chương trình hoặc thiết bị khác tạo tệp trùng tên, tệp đó sẽ bị ghi đè, nên hãy đổi tên khi không có nơi nào khác đang dùng thư mục này."
+          }
+        }
+      }
+    },
+    "Open Log Window" : {
+      "comment" : "PreferenceView — opens the developer log window.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログウインドウを開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그 창 열기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở cửa sổ nhật ký"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "comment" : "QuickOptionsBar — tooltip on the gear button in the header that opens the Settings window.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정 열기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở cài đặt"
+          }
+        }
+      }
+    },
+    "Open Source Licenses" : {
+      "comment" : "AboutPreferencePane — button that opens the third-party licenses sheet.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オープンソースライセンス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오픈소스 라이선스"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giấy phép nguồn mở"
+          }
+        }
+      }
+    },
+    "Open System Settings" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "システム設定を開く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시스템 설정 열기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở Cài đặt hệ thống"
+          }
+        }
+      }
+    },
+    "Opening the folder…" : {
+      "comment" : "Watched Folders window — status while the system is still finding a folder, which on a server that isn't connected can take long. Status dot's label and the empty list's text.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを開いています…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 여는 중…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang mở thư mục…"
+          }
+        }
+      }
+    },
+    "Open…" : {
+      "comment" : "Button that opens the file picker.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開く…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "열기…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mở…"
+          }
+        }
+      }
+    },
+    "Path" : {
+      "comment" : "NormalizationTable — column header: the item's parent directory.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "パス"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "경로"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đường dẫn"
+          }
+        }
+      }
+    },
+    "Paused" : {
+      "comment" : "Watched Folders window — status of a disabled folder.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일시 중지됨"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạm dừng"
+          }
+        }
+      }
+    },
+    "Plain" : {
+      "comment" : "PlanListView — subtitle for a neutral row: an ordinary name with nothing to compose/decompose (e.g. ASCII). Not a 'verified good' status — just 'plain'.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "通常"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일반"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thông thường"
+          }
+        }
+      }
+    },
+    "Press to start the countdown. Press again to stop it." : {
+      "comment" : "Reset confirmation — what VoiceOver says about the Reset button, which a pointer holds down until a 5-second countdown ends. A press from VoiceOver can't be held, so one press starts the countdown and the next one stops it.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "押すとカウントが始まり、もう一度押すと止まります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "누르면 카운트를 시작하고, 다시 누르면 멈춥니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nhấn để bắt đầu đếm ngược, nhấn lại để dừng."
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "comment" : "AboutPreferencePane — link to the privacy policy page on the site, opened in the language the UI is currently in.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プライバシーポリシー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "개인정보 처리방침"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chính sách quyền riêng tư"
+          }
+        }
+      }
+    },
+    "Quick Actions" : {
+      "comment" : "NormalizationTable — header of the per-row action-buttons column (user-movable/hideable via header right-click).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイックアクション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 실행"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thao tác nhanh"
+          }
+        }
+      }
+    },
+    "Quick Options" : {
+      "comment" : "QuickOptionsBar — header of the collapsible panel of in-UI toggles. Phrased as \"Quick …\" to make clear these are at-hand switches, not a full Settings window.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "クイックオプション"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "빠른 옵션"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tùy chọn nhanh"
+          }
+        }
+      }
+    },
+    "Quit" : {
+      "comment" : "Menu bar status item — quits the app entirely (status item disappears).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "종료"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thoát"
+          }
+        }
+      }
+    },
+    "Quit %@" : {
+      "comment" : "App menu item replacing macOS's auto-generated Quit. Same wording and effect as the system's own; the ⌘Q key equivalent is deliberately absent (see the .appTermination override in JamoMoaApp). %@ is the localized app display name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を終了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 종료"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thoát %@"
+          }
+        }
+      }
+    },
+    "Recent Activity" : {
+      "comment" : "Watched Folders window — heading of the per-folder activity feed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最近のアクティビティ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "최근 활동"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hoạt động gần đây"
+          }
+        }
+      }
+    },
+    "Relaunch Now" : {
+      "comment" : "LanguagePicker — alert primary button: relaunch the app immediately.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今すぐ再起動"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 다시 실행"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khởi chạy lại ngay bây giờ"
+          }
+        }
+      }
+    },
+    "Remove All" : {
+      "comment" : "Bottom bar — clears the whole list. Removes from the list only, never from disk.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべて取り除く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "전체 제거"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ tất cả"
+          }
+        }
+      }
+    },
+    "Remove Selected (%lld)" : {
+      "comment" : "Main window action bar — removes only the selected rows from the list (never from disk).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択項目を取り除く (%lld)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택 항목 제거 (%lld)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ mục đã chọn (%lld)"
+          }
+        }
+      }
+    },
+    "Remove from list" : {
+      "comment" : "PlanListView — tooltip on the per-row remove button. Removes from the list only, never from disk.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リストから取り除く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "목록에서 제거"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ khỏi danh sách"
+          }
+        }
+      }
+    },
+    "Remove from the bar" : {
+      "comment" : "Quick-options customizer — help/accessibility label on a shown row's − button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーから取り除く"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바에서 제거"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bỏ khỏi thanh"
+          }
+        }
+      }
+    },
+    "Renames the given files and folders to decomposed (NFD) Unicode form." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定したファイルとフォルダの名前を分解（NFD）Unicode形式に変更します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 파일과 폴더의 이름을 조합형(NFD) 유니코드로 바꿉니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi tên các tệp và thư mục đã chọn sang dạng Unicode tách rời (NFD)."
+          }
+        }
+      }
+    },
+    "Renames the given files and folders to precomposed (NFC) Unicode form." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "指定したファイルとフォルダの名前を合成済み（NFC）Unicode形式に変更します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 파일과 폴더의 이름을 완성형(NFC) 유니코드로 바꿉니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đổi tên các tệp và thư mục đã chọn sang dạng Unicode dựng sẵn (NFC)."
+          }
+        }
+      }
+    },
+    "Request Permission…" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "権限をリクエスト…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "권한 요청…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yêu cầu quyền…"
+          }
+        }
+      }
+    },
+    "Rescan" : {
+      "comment" : "Watched Folders window — manual rescan button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再スキャン"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 스캔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quét lại"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "comment" : "Reset-settings confirmation — destructive confirm button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "초기화"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt lại"
+          }
+        }
+      }
+    },
+    "Reset All Settings…" : {
+      "comment" : "GeneralPreferencePane footer — destructive button that opens the reset confirmation.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての設定をリセット…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 설정 초기화…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt lại tất cả cài đặt…"
+          }
+        }
+      }
+    },
+    "Reset all settings?" : {
+      "comment" : "Reset-settings confirmation — alert title.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべての設定をリセットしますか？"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 설정을 초기화할까요?"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đặt lại tất cả cài đặt?"
+          }
+        }
+      }
+    },
+    "Save Log" : {
+      "comment" : "Log window — title of the system save panel opened by the Save Log… button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログを保存"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그 저장"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu nhật ký"
+          }
+        }
+      }
+    },
+    "Save Log…" : {
+      "comment" : "Log window — button that opens the save panel to export the visible entries as a text file. Trailing ellipsis follows macOS convention for actions that open a follow-up dialog.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログを保存…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그 저장…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu nhật ký…"
+          }
+        }
+      }
+    },
+    "Search log" : {
+      "comment" : "Log window — placeholder for the search field above the log entries.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ログを検索"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "로그 검색"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tìm trong nhật ký"
+          }
+        }
+      }
+    },
+    "Service compose: %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービス結合: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서비스 합치기: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dịch vụ ghép: %@"
+          }
+        }
+      }
+    },
+    "Service decompose: %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サービス分解: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "서비스 분해: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dịch vụ tách: %@"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "comment" : "GeneralPreferencePane footer — section header for the export / import / reset actions.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "comment" : "Menu bar status item — opens the Preferences window. Trailing ellipsis follows the macOS HIG convention for items that open a window.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "設定…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "설정…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cài đặt…"
+          }
+        }
+      }
+    },
+    "Shortcuts" : {
+      "comment" : "GeneralPreferencePane — section header for the global keyboard shortcut recorder.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ショートカット"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "단축키"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phím tắt"
+          }
+        }
+      }
+    },
+    "Show Manual Convert" : {
+      "comment" : "Settings > General > Hotkeys — recorder label for the summon-Manual-Convert-window shortcut.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "手動変換を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "직접 변환 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện Chuyển đổi thủ công"
+          }
+        }
+      }
+    },
+    "Show Watched Folders" : {
+      "comment" : "Settings > General > Hotkeys — recorder label for the summon-Watched-Folders-window shortcut.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダを表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện Thư mục tự động"
+          }
+        }
+      }
+    },
+    "Show conversion result notifications" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変換結果の通知を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변환 결과 알림 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị thông báo kết quả chuyển đổi"
+          }
+        }
+      }
+    },
+    "Show icon in Dock" : {
+      "comment" : "DockIconToggle — flip the running app's activation policy between .regular (Dock icon + app menu) and .accessory (menu-bar-only). MenuBarExtra stays visible either way.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dockにアイコンを表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dock에 아이콘 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị biểu tượng trong Dock"
+          }
+        }
+      }
+    },
+    "Show in Finder" : {
+      "comment" : "PlanListView — per-row button: opens Finder with the file selected (Safari-downloads magnifying-glass idiom).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderで表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder에서 보기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện trong Finder"
+          }
+        }
+      }
+    },
+    "Show watched folder notifications" : {
+      "comment" : "Notifications pane — per-kind toggle for the watched-folder banner.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダの通知を表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더 알림 표시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiện thông báo thư mục tự động"
+          }
+        }
+      }
+    },
+    "Shown in the bar" : {
+      "comment" : "Quick-options customizer — header of the top (included) zone.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーに表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "바에 표시됨"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị trên thanh"
+          }
+        }
+      }
+    },
+    "Shows a banner when a conversion run from the Finder Services menu finishes." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finderのサービスメニューから実行した変換が終わるとバナーで知らせます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finder 서비스 메뉴에서 실행한 변환이 끝나면 배너로 알려줍니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị biểu ngữ khi quá trình chuyển đổi chạy từ menu Dịch vụ của Finder hoàn tất."
+          }
+        }
+      }
+    },
+    "Shows a banner when files added to a watched folder are composed automatically." : {
+      "comment" : "Notifications pane — caption under the watched-folder toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダに追加されたファイル名が自動的に結合されたときにバナーを表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더에 추가된 파일이 자동으로 합쳐지면 배너로 알려줍니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hiển thị biểu ngữ khi tên của tệp mới trong thư mục tự động đã được ghép."
+          }
+        }
+      }
+    },
+    "Size" : {
+      "comment" : "NormalizationTable — column header.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サイズ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크기"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kích thước"
+          }
+        }
+      }
+    },
+    "Some files won't open on this Mac once their names are composed" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部のファイルは、名前を結合するとこのMacで開けなくなります"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 파일은 이름을 합치면 이 Mac에서 열리지 않습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một số tệp sẽ không mở được trên máy Mac này sau khi ghép tên"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "comment" : "NormalizationTable — column header: normalization state.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "状態"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "상태"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trạng thái"
+          }
+        }
+      }
+    },
+    "Support" : {
+      "comment" : "About tab — button that opens the support page.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サポート"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지원"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hỗ trợ"
+          }
+        }
+      }
+    },
+    "Text" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テキスト"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "텍스트"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Văn bản"
+          }
+        }
+      }
+    },
+    "That is why a watched folder leaves such names as they are. To compose them anyway, use the Manual Convert window." : {
+      "comment" : "Details of the volume notice in the Watched Folders window, where names on such a volume aren't composed automatically. The sentence before it says how the volume keeps names.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのため、自動フォルダはこのような名前をそのままにします。それでも結合するには、手動変換ウインドウを使ってください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그래서 자동 폴더는 이런 이름을 그대로 둡니다. 그래도 합치려면 직접 변환 창을 쓰세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vì thế thư mục tự động để nguyên những tên như vậy. Nếu vẫn muốn ghép, hãy dùng cửa sổ Chuyển đổi thủ công."
+          }
+        }
+      }
+    },
+    "The base language is English. You can follow the system language or choose one yourself." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "基本の言語は英語です。システムの言語に従うことも、自分で選ぶこともできます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기본 언어는 영어입니다. 시스템 언어를 따르거나 직접 고를 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ngôn ngữ gốc là tiếng Anh. Bạn có thể theo ngôn ngữ hệ thống hoặc tự chọn."
+          }
+        }
+      }
+    },
+    "The disk or the server reported an error. Check it and its connection." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ディスクまたはサーバがエラーを返しました。状態と接続を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "디스크나 서버가 오류를 냈습니다. 상태와 연결을 확인하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa hoặc máy chủ báo lỗi. Hãy kiểm tra tình trạng và kết nối của nó."
+          }
+        }
+      }
+    },
+    "The file is too large for this volume." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルが大きすぎて、このボリュームには保存できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일이 너무 커서 이 볼륨에 넣을 수 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp quá lớn so với ổ đĩa này."
+          }
+        }
+      }
+    },
+    "The file you chose isn't a settings file." : {
+      "comment" : "Settings > General — the import alert's text when the chosen file isn't a settings file.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "選択したファイルは設定ファイルではありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "선택한 파일은 설정 파일이 아닙니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp bạn đã chọn không phải là tệp cài đặt."
+          }
+        }
+      }
+    },
+    "The files are as they were, and open on this Mac as usual." : {
+      "comment" : "Details of the volume notice (a volume where the app renames nothing) — a point.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ファイルはそのまま残っていて、このMacでいつもどおり開けます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "파일은 그대로 있고, 이 Mac에서 평소처럼 열립니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tệp vẫn còn nguyên và mở được trên máy Mac này như bình thường."
+          }
+        }
+      }
+    },
+    "The item isn't there. It may have been moved or deleted." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "項目が見つかりません。移動または削除された可能性があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "항목이 없습니다. 옮겼거나 지웠을 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không tìm thấy mục này. Có thể nó đã bị di chuyển hoặc xóa."
+          }
+        }
+      }
+    },
+    "The license texts aren't in this copy of the app." : {
+      "comment" : "Settings ▸ About ▸ licenses, when the app's bundle holds none of the license files — a copy that was put together wrongly.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリのコピーには、ライセンスの文書が入っていません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 앱에 라이선스 문서가 들어 있지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bản ứng dụng này không kèm theo văn bản giấy phép."
+          }
+        }
+      }
+    },
+    "The name or the path is too long." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前またはパスが長すぎます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름이나 경로가 너무 깁니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên hoặc đường dẫn quá dài."
+          }
+        }
+      }
+    },
+    "The name was left as it was: macOS's check of this download couldn't be kept." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert. macOS checks a file that came from the internet when it is first opened; the rename would have taken that away.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターネットからダウンロードしたファイルに付くmacOSの確認の印を維持できないため、名前をそのままにしました。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "인터넷에서 받은 파일이라는 macOS의 확인 표시를 지킬 수 없어, 이름을 그대로 두었습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên được giữ nguyên vì không thể giữ lại dấu mà macOS dùng để kiểm tra tệp tải về từ internet."
+          }
+        }
+      }
+    },
+    "The names of files put there from this Mac are already composed, so leave them as they are. Windows reads them correctly." : {
+      "comment" : "Details of the volume notice (exFAT, FAT, SMB) — a point: nothing to do for files copied from this Mac.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このMacから入れたファイルの名前はすでに結合済みなので、そのままで大丈夫です。Windowsで正しく読めます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 Mac에서 넣은 파일의 이름은 이미 합친 꼴이니 그대로 두어도 됩니다. 윈도우에서 제대로 읽힙니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên của các tệp do máy Mac này đưa vào đã ở dạng ghép nên cứ để nguyên là được. Windows đọc đúng tên."
+          }
+        }
+      }
+    },
+    "The saved list of watched folders can't be read. Folders you add now are watched until you quit the app and aren't saved to the list." : {
+      "comment" : "Watched Folders window — strip across the top while the kept folder list can't be read (another build's form, a damaged value). It is never written over.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存されている自動フォルダのリストを読み込めません。今追加するフォルダはアプリを終了するまで監視されますが、リストには保存されません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 자동 폴더 목록을 읽을 수 없습니다. 지금 추가하는 폴더는 앱을 종료할 때까지만 감시되고 목록에 저장되지 않습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể đọc danh sách thư mục tự động đã lưu. Các thư mục bạn thêm bây giờ chỉ được theo dõi đến khi thoát ứng dụng và không được lưu vào danh sách."
+          }
+        }
+      }
+    },
+    "The volume can't be reached. Check the connection to the server or the disk." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ボリュームに接続できません。サーバやディスクの接続を確認してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "볼륨에 연결할 수 없습니다. 서버나 디스크의 연결을 확인하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không truy cập được ổ đĩa. Hãy kiểm tra kết nối với máy chủ hoặc ổ đĩa."
+          }
+        }
+      }
+    },
+    "The volume is read-only." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "読み出し専用のボリュームです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "읽기만 할 수 있는 볼륨입니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa này chỉ đọc được."
+          }
+        }
+      }
+    },
+    "There's no space left." : {
+      "comment" : "Why something didn't go through — after a dash behind the item's name, in a tooltip or in an alert.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "空き容量がありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남은 공간이 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không còn dung lượng trống."
+          }
+        }
+      }
+    },
+    "These shortcuts bring the %@ windows forward from anywhere." : {
+      "comment" : "Settings > General > Hotkeys — section footer (covers both recorders).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "これらのショートカットは、どこからでも各ウインドウを前面に表示します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 단축키는 어디서든 %@의 창을 앞으로 가져옵니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các phím tắt này đưa các cửa sổ %@ lên phía trước từ bất kỳ đâu."
+          }
+        }
+      }
+    },
+    "This folder can't be accessed. It may have been deleted or moved, or its server or disk isn't connected." : {
+      "comment" : "Watched Folders window — broken-folder banner and the status dot's label (bookmark failed to resolve).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダにアクセスできません。削除または移動されたか、フォルダのあるサーバまたはディスクが接続されていない可能性があります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더에 접근할 수 없습니다. 삭제 또는 이동되었거나, 폴더가 있는 서버나 디스크가 연결되지 않았을 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể truy cập thư mục này. Thư mục có thể đã bị xóa hoặc di chuyển, hoặc máy chủ hay ổ đĩa chứa nó chưa được kết nối."
+          }
+        }
+      }
+    },
+    "This volume is formatted as Mac OS Extended (HFS+), which always stores names decomposed. A name can't be composed while it is here." : {
+      "comment" : "Details of the volume notice, on a Mac OS Extended (HFS+) volume.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このボリュームはMac OS拡張（HFS+）フォーマットで、名前を常に分解して保存します。ここにある間は、名前を結合できません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨은 Mac OS 확장(HFS+) 형식이라 이름을 언제나 분해해서 저장합니다. 여기 있는 동안에는 이름을 합칠 수 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa này có định dạng Mac OS Mở rộng (HFS+), luôn lưu tên ở dạng tách. Khi còn nằm ở đây, tên không ghép được."
+          }
+        }
+      }
+    },
+    "This volume — usually an NFS share — treats the composed and the decomposed form of a name as two names, and macOS looks for a file by the decomposed one. So a file whose name is composed doesn't show in this Mac's Finder, or shows but doesn't open. The file is still there, and Windows and Linux read its name correctly." : {
+      "comment" : "Details of the volume notice, on a volume (NFS) that keeps the two forms of a name as two names.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このボリューム（多くはNFS共有フォルダ）は、結合した名前と分解した名前を別々の名前として扱い、macOSはファイルを分解した名前で探します。そのため、名前を結合したファイルはこのMacのFinderに表示されないか、表示されても開けません。ファイルはそのまま残っていて、WindowsやLinuxでは正しく読めます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨(대개 NFS 공유 폴더)은 합친 이름과 분해된 이름을 서로 다른 이름으로 다루고, macOS는 파일을 분해된 이름으로 찾습니다. 그래서 이름을 합친 파일은 이 Mac의 Finder에 보이지 않거나, 보여도 열리지 않습니다. 파일은 그대로 있고, 윈도우와 리눅스에서는 제대로 읽힙니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ổ đĩa này (thường là thư mục chia sẻ NFS) coi tên đã ghép và tên đã tách là hai tên khác nhau, còn macOS tìm tệp theo tên đã tách. Vì vậy tệp có tên đã ghép không hiện trong Finder của máy Mac này, hoặc có hiện cũng không mở được. Tệp vẫn còn nguyên, Windows và Linux đọc đúng tên."
+          }
+        }
+      }
+    },
+    "To apply the change, quit the app and open it again." : {
+      "comment" : "Settings — the relaunch-failed alert's text, followed by the system's own words.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "変更を適用するには、アプリを終了してからもう一度開いてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "변경 사항을 적용하려면 앱을 종료한 뒤 다시 여세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để áp dụng thay đổi, hãy thoát ứng dụng rồi mở lại."
+          }
+        }
+      }
+    },
+    "To compose a name, copy the file to this Mac's own disk and compose the copy's name." : {
+      "comment" : "Details of the volume notice (HFS+) — a point: what to do.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "結合するには、ファイルをこのMacのディスクにコピーし、コピーの名前を結合してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "합치려면 파일을 이 Mac의 디스크로 복사해 그 사본의 이름을 합치세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muốn ghép, hãy sao chép tệp sang ổ đĩa của máy Mac này rồi ghép tên của bản sao."
+          }
+        }
+      }
+    },
+    "To compose a name, move the file to this Mac's own disk, compose it there and put it back. Renaming it on the device the volume belongs to works too." : {
+      "comment" : "Details of the volume notice (a volume where the app renames nothing) — a point: what to do.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前を結合するには、ファイルをこのMacのディスクに移し、結合してから戻してください。そのボリュームがつながっている機器で名前を変更してもかまいません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이름을 합치려면 파일을 이 Mac의 디스크로 옮겨 합친 뒤 다시 넣으세요. 그 볼륨이 달린 기기에서 이름을 바꿔도 됩니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để ghép tên, hãy chuyển tệp sang ổ đĩa của máy Mac này, ghép tên rồi đưa trở lại. Đổi tên trên thiết bị chứa ổ đĩa đó cũng được."
+          }
+        }
+      }
+    },
+    "To undo it, put the folder the file is in into the Manual Convert window and decompose the name." : {
+      "comment" : "Details of the volume notice (NFS) — a point: how to get back a file that no longer opens since its name was composed.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "元に戻すには、そのファイルが入っているフォルダを手動変換ウインドウに入れ、名前を分解してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "되돌리려면 그 파일이 든 폴더를 직접 변환 창에 넣고 이름을 분해하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Để hoàn tác, hãy đưa thư mục chứa tệp vào cửa sổ Chuyển đổi thủ công rồi tách tên."
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "comment" : "Watched Folders window — button in the broken-folder banner: opens the folder again, once its server or disk is connected.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再試行"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "다시 시도"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thử lại"
+          }
+        }
+      }
+    },
+    "UI" : {
+      "comment" : "PreferenceView sidebar — UI category (language, appearance, Dock icon). Kept as the universally-recognized acronym in every locale rather than translated.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UI"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UI"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UI"
+          }
+        }
+      }
+    },
+    "Version %@ (build %@)" : {
+      "comment" : "AboutPreferencePane — version line. %1$@ is CFBundleShortVersionString (MARKETING_VERSION), %2$@ is CFBundleVersion (CURRENT_PROJECT_VERSION).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン%@（ビルド%@）"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전 %@ (빌드 %@)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phiên bản %@ (bản dựng %@)"
+          }
+        }
+      }
+    },
+    "Watch this folder" : {
+      "comment" : "Watched Folders window — per-folder enable toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このフォルダを監視"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 폴더 감시"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Theo dõi thư mục này"
+          }
+        }
+      }
+    },
+    "Watched Folders" : {
+      "comment" : "Watched-folder feature name — window title, menu-bar item, and the Features pane section header.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thư mục tự động"
+          }
+        }
+      }
+    },
+    "Watched folder not followed: %@" : {
+      "comment" : "Developer log — a watched folder was opened, but macOS started no watch on it (path).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダを監視できません: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더 감시 불가: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không theo dõi được thư mục tự động: %@"
+          }
+        }
+      }
+    },
+    "Watched folder unavailable: %@ — %@" : {
+      "comment" : "Developer log — a watched folder's bookmark failed to resolve (path — error).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "自動フォルダを利用できません: %@ — %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "자동 폴더 사용 불가: %@ — %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không dùng được thư mục tự động: %@ — %@"
+          }
+        }
+      }
+    },
+    "Watching" : {
+      "comment" : "Watched Folders window — status of a live watch.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "監視中"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "감시 중"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang theo dõi"
+          }
+        }
+      }
+    },
+    "When files are copied to a USB stick (exFAT, FAT) or a NAS, macOS stores their names composed by itself." : {
+      "comment" : "Details of the volume notice (HFS+) — a point: files on their way to another device need nothing done to them.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USBメモリ（exFAT・FAT）やNASにコピーすると、macOSが自動的に名前を結合して保存します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB 메모리(exFAT · FAT)나 NAS로 복사하면 macOS가 알아서 이름을 합쳐서 저장합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi sao chép tệp sang USB (exFAT, FAT) hay NAS, macOS tự lưu tên ở dạng ghép."
+          }
+        }
+      }
+    },
+    "When on, always copies the composed (NFC) name. When off, copies the name as-is on disk (no transformation — NFD stays NFD, NFC stays NFC)." : {
+      "comment" : "QuickOptionsBar — tooltip for the \"compose name when copying\" toggle. Off is *no transformation*, not an active decompose — an already-NFC file stays NFC when copied.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンのときは常に結合済み（NFC）の名前をコピーします。オフのときはディスク上の名前をそのままコピーします（変換しません — NFDはNFDのまま、NFCはNFCのまま）。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 항상 합친(NFC) 이름을 복사합니다. 끄면 디스크에 있는 그대로 복사합니다(변환하지 않음 — NFD는 NFD 그대로, NFC는 NFC 그대로)."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bật, luôn sao chép tên đã ghép (NFC). Khi tắt, sao chép tên y nguyên trên đĩa (không biến đổi — NFD vẫn là NFD, NFC vẫn là NFC)."
+          }
+        }
+      }
+    },
+    "When on, copies a file's name with its extension. When off, copies only the stem. Folder names are unaffected." : {
+      "comment" : "QuickOptionsBar — help text for the 'Include extension' toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンのときはファイル名を拡張子ごとコピーします。オフのときは拡張子を除いた部分だけをコピーします。フォルダ名には影響しません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 파일 이름을 확장자까지 그대로 복사합니다. 끄면 확장자를 제외한 본체만 복사합니다. 폴더 이름에는 영향이 없습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bật, sao chép tên tệp cùng phần mở rộng. Khi tắt, chỉ sao chép phần thân không có phần mở rộng. Không ảnh hưởng đến tên thư mục."
+          }
+        }
+      }
+    },
+    "When on, each row's section (e.g. Window) stays visible. When off, it appears only while you hover the row." : {
+      "comment" : "Quick-options customizer — help for the 'Always show sections' toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンのとき、各行のセクション（例: ウインドウ）が常に表示されます。オフのときは、行にカーソルを合わせた間だけ表示されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 각 행의 섹션(예: 창)이 항상 표시됩니다. 끄면 행에 마우스를 올렸을 때만 나타납니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bật, mục của mỗi hàng (ví dụ Cửa sổ) luôn hiển thị. Khi tắt, nó chỉ hiện khi bạn di chuột qua hàng."
+          }
+        }
+      }
+    },
+    "When on, the app appears in the Dock and the app switcher like any other app. When off, it appears only in the menu bar, but clicking any icon in the menu bar can send its open windows behind other apps' windows." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにすると、他のアプリと同じようにDockとアプリスイッチャーに表示されます。オフにするとメニューバーにだけ表示されますが、メニューバーでいずれかのアイコンをクリックすると、開いているウインドウが他のアプリのウインドウの後ろに回ることがあります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜면 다른 앱처럼 Dock과 앱 전환기에 나타납니다. 끄면 메뉴 막대에만 나타나지만, 메뉴 막대에서 아무 아이콘이나 누르면 열려 있던 창이 다른 앱의 창 뒤로 갈 수 있습니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bật, ứng dụng xuất hiện trong Dock và bộ chuyển đổi ứng dụng như các ứng dụng khác. Khi tắt, ứng dụng chỉ xuất hiện trên thanh menu, nhưng khi bấm vào bất kỳ biểu tượng nào trên thanh menu, các cửa sổ đang mở có thể bị đẩy ra sau cửa sổ của các ứng dụng khác."
+          }
+        }
+      }
+    },
+    "When you add a folder, its files and subfolders are added to the list recursively. When off, only the folder itself is added." : {
+      "comment" : "QuickOptionsBar — tooltip for the \"add folder contents too\" toggle.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フォルダを追加するとき、その中のファイルやサブフォルダも再帰的にリストに入れます。オフにするとフォルダ自体だけを追加します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "폴더를 추가할 때 그 안의 파일·하위 폴더까지 재귀적으로 목록에 넣습니다. 끄면 폴더 자체만 추가합니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi thêm một thư mục, các tệp và thư mục con bên trong cũng được đưa vào danh sách theo từng cấp. Khi tắt, chỉ thêm chính thư mục đó."
+          }
+        }
+      }
+    },
+    "While on, the app keeps a log of what it does, on this Mac only. To report a problem, you can save it from the log window and send it; turning this off deletes the log." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オンにしておくと、アプリが行ったことをこのMacにだけログとして残します。問題を報告するときはログウインドウから保存して送ることができ、オフにするとログは削除されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "켜 두면 앱이 한 일을 이 Mac에만 로그로 남깁니다. 문제를 알릴 때 로그 창에서 저장해 보낼 수 있고, 끄면 로그가 지워집니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Khi bật, ứng dụng ghi nhật ký những việc nó làm, chỉ trên máy Mac này. Khi báo sự cố, bạn có thể lưu nhật ký từ cửa sổ nhật ký để gửi đi, và khi tắt thì nhật ký sẽ bị xóa."
+          }
+        }
+      }
+    },
+    "Window" : {
+      "comment" : "Features pane — section header for a window's own chrome options (per-window always-on-top).",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ウインドウ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "창"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cửa sổ"
+          }
+        }
+      }
+    },
+    "With the share connected using the nfc option, files with composed names open on this Mac too. Names left decomposed on the server stop showing then, so compose them first." : {
+      "comment" : "Details of the volume notice (NFS) — a point: the mount option. “nfc” is what the option is called.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有フォルダをnfcオプションで接続すると、名前を結合したファイルもこのMacで開けます。その代わり、サーバに分解されたまま残っている名前は表示されなくなるので、その前に結合しておいてください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유 폴더를 nfc 옵션으로 연결하면 이름을 합친 파일도 이 Mac에서 열립니다. 대신 서버에 분해된 채 남은 이름은 보이지 않게 되니, 그 전에 먼저 합치세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu kết nối thư mục chia sẻ với tùy chọn nfc, tệp có tên đã ghép cũng mở được trên máy Mac này. Đổi lại, tên còn ở dạng tách trên máy chủ sẽ không hiện nữa, nên hãy ghép chúng trước."
+          }
+        }
+      }
+    },
+    "Working…" : {
+      "comment" : "ContentView status — shown while a compose/decompose run is in flight.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "処理中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처리 중…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang xử lý…"
+          }
+        }
+      }
+    },
+    "Working… (%lld/%lld)" : {
+      "comment" : "ContentView status — bulk compose/decompose progress: processed / total.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "処理中… (%1$lld/%2$lld)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "처리 중… (%1$lld/%2$lld)"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang xử lý… (%1$lld/%2$lld)"
+          }
+        }
+      }
+    },
+    "Compress…" : {
+      "comment" : "Manual Convert — makes a zip of the selected rows, or of the whole list. The bar's icon button (spoken by VoiceOver) and the rows' context menu.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圧縮…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nén…"
+          }
+        }
+      }
+    },
+    "Make a zip whose names read right on Windows too. The files here stay as they are." : {
+      "comment" : "Tooltip of the Compress button.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Windowsでも名前が文字化けしないzipを作ります。元のファイルは変わりません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "윈도우에서도 이름이 깨지지 않는 zip을 만듭니다. 원본 파일은 그대로 둡니다."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tạo tệp zip có tên hiển thị đúng cả trên Windows. Các tệp gốc vẫn giữ nguyên."
+          }
+        }
+      }
+    },
+    "Archive" : {
+      "comment" : "Suggested file name (without .zip) for a zip of more than one item — the word Finder uses.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アーカイブ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "아카이브"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lưu trữ"
+          }
+        }
+      }
+    },
+    "Compressing into “%@”…" : {
+      "comment" : "%@ is the zip's file name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」に圧縮中…"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”에 압축하는 중…"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đang nén vào “%@”…"
+          }
+        }
+      }
+    },
+    "Compressed into “%@”" : {
+      "comment" : "%@ is the zip's file name.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」に圧縮しました"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”에 압축했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã nén vào “%@”"
+          }
+        }
+      }
+    },
+    "Couldn't compress into “%@”" : {
+      "comment" : "%@ is the zip's file name. The line under it is a path and the system's own words.",
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "「%@」に圧縮できませんでした"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”에 압축하지 못했습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không thể nén vào “%@”"
+          }
+        }
+      }
+    },
+    "Compressed: %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圧縮: %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축: %@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã nén: %@"
+          }
+        }
+      }
+    },
+    "Compress failed: %@ — %@" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圧縮失敗: %1$@ — %2$@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "압축 실패: %1$@ — %2$@"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nén thất bại: %1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "%lld left as is — see the Manual Convert window" : {
+      "localizations" : {
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "그대로 둠 %lld개 — 직접 변환 창에서 확인하세요"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "そのまま %lld 件 — 手動変換ウインドウで確認してください"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld để nguyên — xem trong cửa sổ Chuyển đổi thủ công"
+          }
+        }
+      }
+    },
+    "A rename on this volume could lose the file, so the name was left as it is. Rename it on the device the volume belongs to." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このボリュームでは名前の変更中にファイルが失われるおそれがあるため、そのままにしました。そのボリュームがつながっている機器で名前を変更してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨에서는 이름을 바꾸다가 파일을 잃을 수 있어 그대로 두었습니다. 그 볼륨이 달린 기기에서 이름을 바꾸세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trên ổ đĩa này, việc đổi tên có thể làm mất tệp nên tên được giữ nguyên. Hãy đổi tên trên thiết bị chứa ổ đĩa đó."
+          }
+        }
+      }
+    },
+    "Another item here already has this name. Rename or move one of them, then try again." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ名前の別の項目がすでにあります。どちらかの名前を変更するか移動してから、もう一度お試しください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "같은 이름의 다른 항목이 이미 있습니다. 한쪽의 이름을 바꾸거나 옮긴 뒤 다시 하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Đã có một mục khác trùng tên ở đây. Hãy đổi tên hoặc di chuyển một trong hai rồi thử lại."
+          }
+        }
+      }
+    },
+    "Can't be composed on this volume" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このボリュームでは結合不可"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨에서는 합칠 수 없음"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không ghép được trên ổ đĩa này"
+          }
+        }
+      }
+    },
+    "Names on this volume aren't composed automatically" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このボリュームの名前は自動では結合しません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 볼륨의 이름은 자동으로 합치지 않습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tên trên ổ đĩa này không được ghép tự động"
+          }
+        }
+      }
+    },
+    "Some names can't be composed on their volume" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の名前は、そのボリュームでは結合できません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 이름은 그 볼륨에서 합칠 수 없습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Một số tên không ghép được trên ổ đĩa chứa chúng"
+          }
+        }
+      }
+    },
+    "Stored form unknown" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存形式は不明"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "저장된 꼴을 알 수 없음"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không rõ dạng lưu"
+          }
+        }
+      }
+    },
+    "The stored form of some names can't be read" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一部の名前は、保存されている形式を読み取れません"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "일부 이름은 저장된 꼴을 읽을 수 없습니다"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Không đọc được dạng lưu của một số tên"
+          }
+        }
+      }
+    },
+    "What isn't guaranteed" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保証できないこと"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "보장하지 못하는 것"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Điều không được bảo đảm"
+          }
+        }
+      }
+    },
+    "The app received no files. If you did choose some, Shortcuts couldn't hand them over — that happens with files on some volumes, exFAT and NFS among them. Convert those in the Manual Convert window or from the Finder's Services menu." : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリがファイルを受け取れませんでした。ファイルを選んだのにこうなる場合は、ショートカットアプリがファイルを渡せなかったということです。exFATやNFSなど、一部のボリュームのファイルで起こります。そのようなファイルは、手動変換ウインドウかFinderのサービスメニューで変換してください。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 파일을 받지 못했습니다. 파일을 골랐는데도 이렇다면 단축어 앱이 넘기지 못한 것입니다 — exFAT · NFS 같은 일부 볼륨의 파일이 그렇습니다. 그런 파일은 직접 변환 창이나 Finder 서비스 메뉴에서 변환하세요."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ứng dụng không nhận được tệp nào. Nếu bạn đã chọn tệp mà vẫn như vậy thì ứng dụng Phím tắt đã không chuyển được tệp — điều này xảy ra với tệp trên một số ổ đĩa, chẳng hạn exFAT và NFS. Hãy chuyển đổi những tệp đó trong cửa sổ Chuyển đổi thủ công hoặc từ menu Dịch vụ của Finder."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.1"
+}

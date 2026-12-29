@@ -1,0 +1,13 @@
+/* The KeyboardShortcuts package has no Vietnamese, so its recorder field would show English in the Vietnamese app.
+   The app target copies this file into the package's resource bundle, where the package looks its strings up.
+   The keys are the package's own (Sources/KeyboardShortcuts/Localization). Delete this once the package has a vi.lproj. */
+"record_shortcut" = "Đặt phím tắt";
+"press_shortcut" = "Nhấn phím tắt";
+"keyboard_shortcut_used_by_menu_item" = "Không thể dùng phím tắt này vì mục menu “%@” đã dùng nó.";
+"keyboard_shortcut_used_by_system" = "Không thể dùng phím tắt này vì hệ thống đã dùng nó.";
+"keyboard_shortcuts_can_be_changed" = "Bạn có thể đổi hầu hết phím tắt của hệ thống trong “Cài đặt hệ thống › Bàn phím › Phím tắt”.";
+"keyboard_shortcut_disallowed" = "Phím Option phải đi cùng phím Command hoặc Control.";
+"clear_shortcut" = "Xóa phím tắt";
+"force_use_shortcut" = "Vẫn dùng";
+"ok" = "OK";
+"space_key" = "Dấu cách";

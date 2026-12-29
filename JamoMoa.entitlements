@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The sandbox and file access, nothing else — the app makes no network requests. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- Files and folders the user drops onto the app or picks in an open panel. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!--
+		Renaming a file must not mark it. macOS puts a quarantine mark on what a sandboxed app touches, a rename
+		included, and a script or an app that opened before is refused from then on ("cannot be opened because it is from
+		an unidentified developer"). With this entitlement nothing is marked — but a rename takes away the mark a
+		download already had, so the app puts that one back (DownloadMark.swift).
+	-->
+	<key>com.apple.security.files.user-selected.executable</key>
+	<true/>
+	<!--
+		Watched folders: the folder picked in an open panel is kept as a security-scoped bookmark and resolved again
+		after a relaunch. Without this, creating the bookmark fails.
+	-->
+	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<true/>
+</dict>
+</plist>
